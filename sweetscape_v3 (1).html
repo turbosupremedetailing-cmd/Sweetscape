@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweetscape</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pk:#8b1a2e;--pkl:#fff0f3;--pkm:#f4c0c8;--bg:#fdf0f3;--r:12px;--sh:0 2px 16px rgba(139,26,46,.08)}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:#1a1a1a;min-height:100vh}
+.screen{display:none}.screen.on{display:block}
+.wrap{max-width:780px;margin:0 auto;padding:1.5rem 1rem}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-bottom:.75rem;border-bottom:1px solid var(--pkm);margin-bottom:1.2rem}
+.nav-brand{font-family:'Playfair Display',serif;font-size:20px;color:var(--pk);display:flex;align-items:center;gap:10px}
+.logo-c{width:34px;height:34px;border-radius:50%;background:var(--pkl);border:2px solid var(--pkm);display:flex;align-items:center;justify-content:center;font-size:16px}
+.nbtn{font-size:12px;padding:5px 14px;border-radius:99px;border:1px solid var(--pkm);background:#fff;cursor:pointer;color:#666;font-family:'DM Sans',sans-serif}
+.nbtn:hover{border-color:var(--pk);color:var(--pk)}
+.tabs{display:flex;gap:3px;border-bottom:1px solid var(--pkm);margin-bottom:1.2rem;flex-wrap:wrap}
+.tab{padding:7px 13px;font-size:12px;cursor:pointer;border-radius:var(--r) var(--r) 0 0;border:1px solid var(--pkm);border-bottom:none;background:#f9f0f2;color:#888;margin-bottom:-1px;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.tab.on{background:#fff;color:var(--pk);font-weight:500}
+.panel{display:none}.panel.on{display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #f0dde0;border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:12px;box-shadow:var(--sh)}
+.ct{font-size:12px;font-weight:500;color:var(--pk);margin-bottom:.7rem;text-transform:uppercase;letter-spacing:.5px}
+.f label{display:block;font-size:11px;color:#888;margin-bottom:3px;text-transform:uppercase;letter-spacing:.4px}
+.f input,.f textarea,.f select{width:100%;font-size:13px;padding:7px 10px;border-radius:8px;border:1px solid #e8d5d8;background:#fff;color:#1a1a1a;outline:none;margin-bottom:8px;font-family:'DM Sans',sans-serif}
+.f textarea{min-height:56px;resize:none}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--pk)}
+.rpg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.rp{display:flex;align-items:center;gap:4px;font-size:12px;padding:5px 12px;border-radius:99px;border:1px solid #e8d5d8;background:#faf5f6;cursor:pointer}
+.rp.on{background:var(--pkl);border-color:var(--pk);color:var(--pk);font-weight:500}
+.rp input{accent-color:var(--pk)}
+.checks{display:flex;flex-wrap:wrap;gap:5px 14px}
+.ci{display:flex;align-items:center;gap:4px;font-size:13px;cursor:pointer;padding:2px 0}
+.ci input{accent-color:var(--pk);width:14px;height:14px}
+.sbg{display:flex;gap:8px;margin-bottom:6px}
+.sb{width:44px;height:44px;border-radius:8px;border:1px solid #e8d5d8;background:#faf5f6;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+.sb.on{border-color:var(--pk);background:var(--pkl)}
+.tg{display:flex;gap:6px;margin-bottom:6px}
+.tb{flex:1;text-align:center;padding:7px 4px;border-radius:8px;border:1px solid #e8d5d8;font-size:12px;cursor:pointer;background:#faf5f6;color:#888}
+.tb.on{background:var(--pkl);border-color:var(--pk);color:var(--pk);font-weight:500}
+.mbox{background:#faf5f6;border-radius:8px;padding:.85rem 1rem}
+.mr{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:3px 0}
+.mr input{width:90px;text-align:right;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid #e8d5d8;background:#fff;color:#1a1a1a;outline:none;font-family:'DM Sans',sans-serif}
+.mr input:focus{border-color:var(--pk)}
+.divl{height:1px;background:#e8d5d8;margin:6px 0}
+.dep-row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.dst{font-size:11px;padding:4px 11px;border-radius:99px;cursor:pointer;border:1px solid}
+.dst.recv{background:#f0fdf4;color:#15803d;border-color:#86efac}
+.dst.pend{background:#fffbeb;color:#b45309;border-color:#fcd34d}
+.pg{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.pb{font-size:11px;padding:4px 12px;border-radius:99px;border:1px solid #e8d5d8;background:#fff;cursor:pointer;color:#888;font-family:'DM Sans',sans-serif}
+.pb.on{background:var(--pkl);border-color:var(--pk);color:var(--pk);font-weight:500}
+.status-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 10px;border-radius:99px;font-weight:500;border:1px solid}
+.s-pending{background:#fffbeb;color:#b45309;border-color:#fcd34d}
+.s-inprogress{background:#eff6ff;color:#1d4ed8;border-color:#93c5fd}
+.s-ready{background:#f0fdf4;color:#15803d;border-color:#86efac}
+.s-delivered{background:#f5f5f5;color:#666;border-color:#ddd}
+.btn-pk{width:100%;margin-top:8px;padding:10px;border-radius:99px;border:none;background:var(--pk);color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-pk:hover{opacity:.88}
+.btn-wa{width:100%;margin-top:6px;padding:10px;border-radius:99px;border:none;background:#25d366;color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-sec{width:100%;margin-top:6px;padding:9px;border-radius:99px;border:1px solid #e8d5d8;background:#faf5f6;color:#888;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.del-addr{display:none}.del-addr.show{display:block}
+.photo-drop{border:1.5px dashed #e8d5d8;border-radius:8px;padding:1rem;text-align:center;font-size:12px;color:#aaa;background:#faf5f6;position:relative;overflow:hidden;cursor:pointer;min-height:80px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.photo-drop:hover{border-color:var(--pk)}
+.photo-drop img{max-width:100%;max-height:130px;border-radius:8px;display:block}
+.photo-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.client-hero{text-align:center;padding:2rem 1.5rem 1.5rem;border-radius:var(--r);border:1px solid var(--pkm);background:linear-gradient(150deg,#fff5f7,#fff);margin-bottom:1.2rem;box-shadow:var(--sh)}
+.client-hero h1{font-family:'Playfair Display',serif;font-size:28px;color:var(--pk);margin-bottom:4px}
+.receipt{background:#fff;border:2px solid var(--pkm);border-radius:var(--r);padding:1.5rem;max-width:420px;margin:0 auto;box-shadow:var(--sh)}
+.receipt-header{text-align:center;border-bottom:1px dashed var(--pkm);padding-bottom:1rem;margin-bottom:1rem}
+.receipt-brand{font-family:'Playfair Display',serif;font-size:22px;color:var(--pk);margin-bottom:2px}
+.receipt-subtitle{font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.6px}
+.receipt-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid #faf0f2;gap:12px}
+.receipt-row:last-child{border:none}
+.receipt-label{color:#aaa;flex-shrink:0}
+.receipt-val{font-weight:500;text-align:right;max-width:65%}
+.receipt-total-box{background:var(--pkl);border-radius:8px;padding:.75rem 1rem;margin:1rem 0;display:flex;justify-content:space-between;align-items:center}
+.receipt-footer{text-align:center;font-size:11px;color:#aaa;padding-top:1rem;border-top:1px dashed var(--pkm);margin-top:.5rem;line-height:1.7}
+.receipt-id{font-size:10px;color:#ccc;margin-top:4px;font-family:monospace}
+.filter-bar{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap}
+.filter-bar input,.filter-bar select{font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid #e8d5d8;background:#fff;color:#1a1a1a;outline:none;height:34px;font-family:'DM Sans',sans-serif}
+.filter-bar input{flex:1;min-width:110px}
+.week-block{background:#fff;border:1px solid #f0dde0;border-radius:var(--r);margin-bottom:1rem;overflow:hidden;box-shadow:var(--sh)}
+.week-hdr{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;background:#fdf5f6;cursor:pointer;border-bottom:1px solid #f0dde0;gap:8px}
+.week-body{padding:.85rem 1rem}
+.week-body.closed{display:none}
+.ocard{border:1px solid #f0dde0;border-radius:var(--r);padding:.8rem 1rem;margin-bottom:.6rem;background:#fff}
+.ocard:hover{border-color:var(--pkm)}
+.ocard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.on-name{font-weight:500;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.on-det{font-size:11px;color:#888;margin-top:3px}
+.on-note{font-size:11px;color:var(--pk);font-style:italic;margin-top:2px}
+.on-right{text-align:right;flex-shrink:0}
+.on-bal{font-size:16px;font-weight:600;color:var(--pk)}
+.ocard-actions{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.abtn{font-size:11px;padding:4px 11px;border-radius:99px;border:1px solid #e8d5d8;background:#faf5f6;cursor:pointer;color:#888;display:flex;align-items:center;gap:4px;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.abtn:hover{border-color:var(--pk);color:var(--pk)}
+.abtn.danger{border-color:#fecaca;color:#dc2626;background:#fff5f5}
+.dtag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid;font-weight:600}
+.dt-today{background:var(--pkl);color:var(--pk);border-color:var(--pkm)}
+.dt-soon{background:#fffbeb;color:#b45309;border-color:#fcd34d}
+.dt-past{background:#fff5f5;color:#dc2626;border-color:#fecaca}
+.urgent{background:#fff5f5;border:1px solid #fecaca;border-radius:8px;padding:8px 14px;font-size:12px;color:#dc2626;display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.empty{text-align:center;color:#bbb;font-size:14px;padding:3rem 1rem}
+.fin-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:1.2rem}
+.fin-met{background:#fff;border-radius:8px;padding:.8rem 1rem;border:1px solid #f0dde0;box-shadow:var(--sh)}
+.fin-ml{font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.fin-mv{font-size:20px;font-weight:600}
+.fin-week{background:#fff;border:1px solid #f0dde0;border-radius:var(--r);margin-bottom:1rem;overflow:hidden;box-shadow:var(--sh)}
+.fin-week-hdr{padding:.75rem 1rem;background:#fdf5f6;border-bottom:1px solid #f0dde0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fin-week-body{padding:1rem}
+.fin-week-body.closed{display:none}
+.view-toggle{display:flex;gap:6px;margin-bottom:1rem}
+.vtbtn{padding:6px 16px;border-radius:99px;font-size:12px;cursor:pointer;border:1px solid #e8d5d8;background:#faf5f6;color:#888;font-family:'DM Sans',sans-serif}
+.vtbtn.on{background:var(--pk);color:#fff;border-color:var(--pk)}
+.cal-wrap{background:#fff;border:1px solid #f0dde0;border-radius:var(--r);padding:1rem;box-shadow:var(--sh);margin-bottom:1rem}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.cal-title{font-family:'Playfair Display',serif;font-size:17px;color:var(--pk)}
+.cal-nav-btn{width:32px;height:32px;border-radius:50%;border:1px solid #e8d5d8;background:#faf5f6;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:#888}
+.cal-nav-btn:hover{border-color:var(--pk);color:var(--pk)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-head{font-size:10px;text-align:center;color:#aaa;padding:4px 0;text-transform:uppercase;letter-spacing:.4px}
+.cal-day{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;border:1px solid transparent;min-height:40px}
+.cal-day.empty{background:transparent}
+.cal-day.no-order{background:#faf5f6;color:#ccc}
+.cal-day.has-order{background:var(--pkl);border-color:var(--pkm);color:var(--pk);cursor:pointer}
+.cal-day.has-order:hover{border-color:var(--pk)}
+.cal-day.today-mark{border-color:var(--pk)!important;border-width:2px}
+.cal-day .day-num{font-size:12px;font-weight:500}
+.cal-day .day-amt{font-size:9px;margin-top:1px;font-weight:500}
+.week-sum-bar{background:#fdf5f6;border-radius:6px;padding:5px 10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;margin:3px 0;cursor:pointer;border:1px solid transparent}
+.week-sum-bar:hover{border-color:var(--pkm)}
+.week-sum-bar.profitable{background:#f0fdf4;color:#15803d}
+.week-sum-bar.loss{background:#fff5f5;color:#dc2626}
+.cal-detail{background:#fff;border:1px solid var(--pkm);border-radius:var(--r);padding:1rem;margin-top:.75rem;display:none}
+.cal-detail.open{display:block}
+.sc-box{background:#fff;border:2px solid var(--pkm);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:1rem}
+.sc-title{font-size:13px;font-weight:500;color:var(--pk);margin-bottom:4px}
+.sc-sub{font-size:11px;color:#aaa;margin-bottom:10px;line-height:1.5}
+.sc-row{display:flex;align-items:center;gap:8px}
+.sc-row input{flex:1;font-size:16px;padding:8px 12px;border-radius:8px;border:2px solid var(--pkm);background:#fff;color:#1a1a1a;outline:none;font-family:'DM Sans',sans-serif}
+.sc-row input:focus{border-color:var(--pk)}
+.per-note{font-size:11px;color:#888;background:#faf5f6;border-radius:6px;padding:5px 10px;margin-top:8px;display:flex;justify-content:space-between}
+.per-note span{font-weight:600;color:var(--pk)}
+.ps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:1rem}
+@media(max-width:480px){.ps-grid{grid-template-columns:repeat(2,1fr)}}
+.ps-box{border-radius:8px;padding:.65rem .8rem;border:1px solid #f0dde0;text-align:center;background:#fdf5f6}
+.ps-label{font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:#aaa;margin-bottom:3px}
+.ps-val{font-size:15px;font-weight:600}
+.pbar-wrap{margin:10px 0 14px}
+.pbar-label{display:flex;justify-content:space-between;font-size:11px;color:#aaa;margin-bottom:4px}
+.pbar-track{width:100%;height:10px;border-radius:99px;background:#f0dde0;overflow:hidden}
+.pbar-fill{height:100%;border-radius:99px;transition:width .4s}
+.cb-box{background:#faf5f6;border-radius:8px;padding:.85rem 1rem;margin-bottom:1rem}
+.cb-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid #f0dde0}
+.cb-row:last-child{border:none}
+.cb-label{color:#888}
+.cb-total{display:flex;justify-content:space-between;font-size:14px;font-weight:600;padding:8px 0 0;border-top:1px solid #e8d5d8;margin-top:4px}
+.exp-section{margin-bottom:1rem}
+.exp-title-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.exp-section-label{font-size:11px;font-weight:500;color:#aaa;text-transform:uppercase;letter-spacing:.4px}
+.add-exp-btn{font-size:11px;padding:3px 12px;border-radius:99px;border:1px solid #e8d5d8;background:#faf5f6;cursor:pointer;color:#888;font-family:'DM Sans',sans-serif}
+.add-exp-btn:hover{border-color:var(--pk);color:var(--pk)}
+.exp-row{display:flex;gap:6px;align-items:center;margin-bottom:5px}
+.exp-row input{flex:1;font-size:12px;padding:5px 9px;border-radius:8px;border:1px solid #e8d5d8;background:#fff;color:#1a1a1a;outline:none;font-family:'DM Sans',sans-serif}
+.exp-row .amt{width:80px;flex:none;text-align:right}
+.exp-del{width:24px;height:24px;border-radius:50%;border:1px solid #fecaca;background:#fff5f5;color:#dc2626;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.mo-card{background:#faf5f6;border-radius:8px;padding:.65rem .85rem;margin-bottom:5px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border:1px solid #f0dde0}
+.pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;margin-top:3px}
+.pill-g{background:#f0fdf4;color:#15803d}
+.pill-w{background:#fffbeb;color:#b45309}
+.pill-b{background:#fff5f5;color:#dc2626}
+.insta-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:99px;background:#fdf0ff;border:1px solid #e8c0f0;color:#6b21a8}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:100;align-items:flex-start;justify-content:center;padding:1rem;overflow-y:auto}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:var(--r);border:1px solid #f0dde0;width:100%;max-width:560px;margin:auto;box-shadow:0 8px 40px rgba(0,0,0,.12)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.2rem;border-bottom:1px solid #f0dde0}
+.modal-head h3{font-size:15px;font-weight:500;font-family:'Playfair Display',serif;color:var(--pk)}
+.modal-close{width:28px;height:28px;border-radius:50%;border:1px solid #e8d5d8;background:#faf5f6;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:#888}
+.modal-close:hover{border-color:var(--pk);color:var(--pk)}
+.modal-body{padding:1.2rem}
+.modal-footer{padding:.9rem 1.2rem;border-top:1px solid #f0dde0;display:flex;gap:8px;justify-content:flex-end}
+.mf-btn{padding:8px 20px;border-radius:99px;font-size:13px;cursor:pointer;border:1px solid #e8d5d8;font-family:'DM Sans',sans-serif}
+.mf-btn.pk{background:var(--pk);color:#fff;border-color:var(--pk);font-weight:500}
+.mf-btn.pk:hover{opacity:.88}
+.mf-btn.sec{background:#faf5f6;color:#888}
+.det-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid #f5f0f1;gap:8px}
+.det-row:last-child{border:none}
+.det-label{color:#aaa;flex-shrink:0}
+.det-val{font-weight:500;text-align:right}
+.lock-wrap{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+.lock-card{background:#fff;border:1px solid #f0dde0;border-radius:var(--r);padding:2rem;width:100%;max-width:300px;text-align:center;box-shadow:var(--sh)}
+.l-input{width:100%;font-size:14px;padding:10px;border-radius:8px;border:1px solid #e8d5d8;background:#fff;color:#1a1a1a;text-align:center;letter-spacing:3px;outline:none;margin-bottom:8px;font-family:'DM Sans',sans-serif}
+.l-input:focus{border-color:var(--pk)}
+.l-btn{width:100%;padding:10px;border-radius:99px;border:none;background:var(--pk);color:#fff;font-size:13px;font-weight:500;cursor:pointer;margin-bottom:8px;font-family:'DM Sans',sans-serif}
+.inbox-card{border:1px solid #f0dde0;border-radius:var(--r);padding:.85rem 1rem;margin-bottom:.6rem;background:#fff;box-shadow:var(--sh)}
+.settings-title{font-size:13px;font-weight:500;margin-bottom:.75rem;padding-bottom:5px;border-bottom:1px solid #f0dde0;font-family:'Playfair Display',serif;color:var(--pk)}
+#sc-toast{position:fixed;bottom:20px;right:20px;padding:10px 18px;border-radius:99px;font-size:13px;font-family:'DM Sans',sans-serif;z-index:9999;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.15);transition:opacity .3s;opacity:0;pointer-events:none}
+@media print{.tabs,.nav,.ocard-actions,.filter-bar,.abtn,.btn-pk,.btn-wa,.btn-sec,.screen:not(#s-owner){display:none!important}.week-body.closed,.fin-week-body.closed{display:block!important}body{background:#fff}}
+
+.mf-btn.wa{background:#25d366;color:#fff;border-color:#25d366;font-weight:500}
+.mf-btn.ig{background:#a855f7;color:#fff;border-color:#a855f7;font-weight:500}
+.mf-btn.gr{background:#15803d;color:#fff;border-color:#15803d;font-weight:500}
+.wa-tmpl{width:100%;font-size:12px;padding:8px 10px;border-radius:8px;border:1px solid #e8d5d8;background:#fff;color:#1a1a1a;outline:none;resize:vertical;min-height:100px;font-family:monospace;line-height:1.6}
+.wa-tmpl:focus{border-color:var(--pk)}
+.vars-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;margin-bottom:10px}
+.var-pill{font-size:10px;padding:2px 8px;border-radius:99px;background:var(--pkl);border:1px solid var(--pkm);color:var(--pk);cursor:pointer;font-family:monospace}
+.var-pill:hover{background:var(--pk);color:#fff}
+.settings-title{font-size:14px;font-weight:500;margin-bottom:.75rem;padding-bottom:5px;border-bottom:1px solid #f0dde0;font-family:'Playfair Display',serif;color:var(--pk)}
+
+</style>
+</head>
+<body>
+
+<!-- CLIENT -->
+<div id="s-client" class="screen on"><div class="wrap">
+  <div class="client-hero">
+    <div style="font-size:36px;margin-bottom:8px">🎂</div>
+    <h1 id="brand-name">Sweetscape</h1>
+    <p>Place your custom cake order 🩷</p>
+  </div>
+  <div id="client-form">
+    <div class="g2">
+      <div>
+        <div class="card"><div class="ct">👤 Your info</div>
+          <div class="f"><label>Full name</label><input id="c-name" placeholder="Your name"></div>
+          <div class="g2"><div class="f"><label>Phone</label><input id="c-phone" placeholder="555-0000"></div><div class="f"><label>Time</label><input id="c-time" type="time"></div></div>
+          <div class="f"><label>Date needed</label><input id="c-date" type="date"></div>
+          <div class="f"><label>Instagram <span style="color:#ccc;font-size:10px">(optional)</span></label><input id="c-insta" placeholder="@yourusername"></div>
+          <div class="f"><label>Order type</label><div class="rpg"><label class="rp on" id="c-rp-pu"><input type="radio" name="ct" value="Pickup" checked onchange="cTogDel()"> Pickup</label><label class="rp" id="c-rp-de"><input type="radio" name="ct" value="Delivery" onchange="cTogDel()"> Delivery</label></div></div>
+          <div class="del-addr" id="c-del"><div class="f"><label>Address</label><input id="c-addr" placeholder="Street, City, ZIP"></div></div>
+        </div>
+        <div class="card"><div class="ct">📝 Personalization</div>
+          <div class="f"><textarea id="c-notes" placeholder="Text on cake, theme, decorations…"></textarea></div>
+          <div class="f"><label>Allergies / restrictions</label><input id="c-allergy" placeholder="Nuts, gluten, dairy…"></div>
+        </div>
+        <div class="card"><div class="ct">📷 Reference photo <span style="font-size:10px;color:#ccc">(optional)</span></div>
+          <div class="photo-drop"><div id="c-photo-ph">📤<br><span>Click to upload</span></div><input type="file" accept="image/*" onchange="loadPhoto(event,'c-photo-ph','c')"></div>
+        </div>
+      </div>
+      <div>
+        <div class="card"><div class="ct">📐 Size</div>
+          <div class="checks" id="c-sg">
+            <label class="ci"><input type="checkbox" value="6 inch"> 6 inch <span style="font-size:10px;color:#aaa">(5-10 srv)</span></label>
+            <label class="ci"><input type="checkbox" value="8 inch"> 8 inch <span style="font-size:10px;color:#aaa">(15-20 srv)</span></label>
+            <label class="ci"><input type="checkbox" value="10 inch"> 10 inch <span style="font-size:10px;color:#aaa">(25-30 srv)</span></label>
+          </div>
+          <div style="margin-top:12px;margin-bottom:4px;font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.4px">Tiers</div>
+          <div class="tg" id="c-tg"><div class="tb on" onclick="cPickTier(this)">1 tier</div><div class="tb" onclick="cPickTier(this)">2 tiers</div><div class="tb" onclick="cPickTier(this)">3 tiers</div></div>
+        </div>
+        <div class="card"><div class="ct">⬟ Shape</div>
+          <div class="sbg" id="c-sbg"><div class="sb on" data-shape="Round" onclick="cPickShape(this)">⬤</div><div class="sb" data-shape="Heart" onclick="cPickShape(this)">♡</div></div>
+          <div style="font-size:11px;color:#aaa">Selected: <span id="c-slbl">Round</span></div>
+        </div>
+        <div class="card"><div class="ct">🍰 Flavor</div>
+          <div class="checks" id="c-flg">
+            <label class="ci"><input type="checkbox" value="Chocolate"> Chocolate</label>
+            <label class="ci"><input type="checkbox" value="Vanilla"> Vanilla</label>
+            <label class="ci"><input type="checkbox" value="Strawberry"> Strawberry</label>
+            <label class="ci"><input type="checkbox" value="Red Velvet"> Red Velvet</label>
+            <label class="ci"><input type="checkbox" value="Lemon"> Lemon</label>
+            <label class="ci"><input type="checkbox" value="Chocolate and Vanilla (8in+)"> Choc &amp; Vanilla <span style="font-size:10px;color:#aaa">(8in+)</span></label>
+            <label class="ci"><input type="checkbox" value="Strawberry and Vanilla (8in+)"> Straw &amp; Vanilla <span style="font-size:10px;color:#aaa">(8in+)</span></label>
+          </div>
+        </div>
+        <div class="card"><div class="ct">🥧 Filling</div>
+          <div class="checks" id="c-fig">
+            <label class="ci"><input type="checkbox" value="Cream Cheese"> Cream Cheese</label>
+            <label class="ci"><input type="checkbox" value="Dulce de Leche"> Dulce de Leche</label>
+            <label class="ci"><input type="checkbox" value="Strawberry and Whipped Cream"> Strawberry &amp; Whipped Cream</label>
+            <label class="ci"><input type="checkbox" value="Strawberry Jam"> Strawberry Jam</label>
+            <label class="ci"><input type="checkbox" value="Fresh Strawberry"> Fresh Strawberry</label>
+            <label class="ci"><input type="checkbox" value="Nutella"> Nutella</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-pk" onclick="submitClient()">📨 Submit my order</button>
+  </div>
+  <div id="client-success" style="display:none;padding:1rem 0">
+    <div class="receipt">
+      <div class="receipt-header">
+        <div style="font-size:36px;margin-bottom:8px">🎂</div>
+        <div class="receipt-brand" id="receipt-brand">Sweetscape</div>
+        <div class="receipt-subtitle">Order Confirmation</div>
+      </div>
+      <div id="receipt-rows"></div>
+      <div class="receipt-total-box"><span style="font-size:13px;font-weight:500;color:var(--pk)">Deposit to confirm</span><span style="font-family:'Playfair Display',serif;font-size:18px;color:var(--pk);font-weight:600">To be confirmed</span></div>
+      <div id="receipt-notes-box" style="display:none;background:#fdf5f6;border-radius:8px;padding:.75rem 1rem;margin-bottom:.75rem;font-size:12px;color:var(--pk);font-style:italic"></div>
+      <div class="receipt-footer">
+        Thank you for choosing Sweetscape 🩷<br>We'll reach out shortly to confirm details.<br>
+        <span id="receipt-insta-line" style="display:none"></span>
+        <div class="receipt-id" id="receipt-id"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:1rem;max-width:420px;margin-left:auto;margin-right:auto">
+      <button class="btn-pk" onclick="window.print()" style="flex:1">🖨️ Print receipt</button>
+      <button class="btn-sec" onclick="resetClient()" style="flex:1;margin-top:0">+ New order</button>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--pkm)">
+    <span style="font-size:11px;color:#bbb">Owner? </span>
+    <span style="font-size:11px;color:var(--pk);cursor:pointer;text-decoration:underline" onclick="goLock()">Access dashboard →</span>
+  </div>
+</div></div>
+
+<!-- LOCK -->
+<div id="s-lock" class="screen"><div class="wrap"><div class="lock-wrap"><div class="lock-card">
+  <div style="width:56px;height:56px;border-radius:50%;background:var(--pkl);border:2px solid var(--pkm);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:22px">🔒</div>
+  <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--pk);margin-bottom:4px">Owner Dashboard</div>
+  <div style="font-size:12px;color:#bbb;margin-bottom:1.2rem">Enter your password</div>
+  <input class="l-input" type="password" id="pw" placeholder="••••••" onkeydown="if(event.key==='Enter')checkPw()">
+  <button class="l-btn" onclick="checkPw()">Unlock</button>
+  <div style="font-size:12px;color:#dc2626;min-height:16px;margin-bottom:8px" id="pw-err"></div>
+  <span style="font-size:12px;color:#bbb;cursor:pointer;text-decoration:underline" onclick="show('s-client')">← Back</span>
+</div></div></div></div>
+
+<!-- OWNER -->
+<div id="s-owner" class="screen"><div class="wrap">
+  <div class="nav">
+    <div class="nav-brand"><div class="logo-c">🎂</div><span id="nav-brand">Sweetscape</span></div>
+    <button class="nbtn" onclick="show('s-client')">🔒 Lock</button>
+  </div>
+  <div class="tabs">
+    <div class="tab on" onclick="goTab('new',this)">➕ New order</div>
+    <div class="tab" onclick="goTab('inbox',this)">📥 Requests <span id="ib-badge" style="display:none;background:var(--pk);color:#fff;font-size:10px;padding:1px 7px;border-radius:99px;margin-left:3px"></span></div>
+    <div class="tab" onclick="goTab('orders',this)">📅 Orders</div>
+    <div class="tab" onclick="goTab('finance',this)">💰 Finances</div>
+    <div class="tab" onclick="goTab('settings',this)">⚙️ Settings</div>
+  </div>
+
+  <div id="tab-new" class="panel on">
+    <div class="g2">
+      <div>
+        <div class="card"><div class="ct">👤 Client info</div>
+          <div class="f"><label>Full name</label><input id="o-name" placeholder="Client name"></div>
+          <div class="g2"><div class="f"><label>Phone</label><input id="o-phone" placeholder="555-0000"></div><div class="f"><label>Time</label><input id="o-time" type="time"></div></div>
+          <div class="f"><label>Date</label><input id="o-date" type="date"></div>
+          <div class="f"><label>Instagram <span style="color:#ccc;font-size:10px">(optional)</span></label><input id="o-insta" placeholder="@username"></div>
+          <div class="f"><label>Type</label><div class="rpg"><label class="rp on" id="o-rp-pu"><input type="radio" name="ot" value="Pickup" checked onchange="oTogDel()"> Pickup</label><label class="rp" id="o-rp-de"><input type="radio" name="ot" value="Delivery" onchange="oTogDel()"> Delivery</label></div></div>
+          <div class="del-addr" id="o-del"><div class="f"><label>Address</label><input id="o-addr" placeholder="Street, City, ZIP"></div></div>
+          <div class="f"><label>Status</label><select id="o-status"><option value="pending">🟡 Pending</option><option value="inprogress">🔵 In progress</option><option value="ready">🟢 Ready</option><option value="delivered">⚪ Delivered</option></select></div>
+        </div>
+        <div class="card"><div class="ct">📝 Notes & allergies</div>
+          <div class="f"><textarea id="o-notes" placeholder="Glitter, pearls, text on cake…"></textarea></div>
+          <div class="f"><label>Allergies</label><input id="o-allergy" placeholder="Nuts, gluten…"></div>
+        </div>
+        <div class="card"><div class="ct">📷 Reference photo</div>
+          <div class="photo-drop"><div id="o-photo-ph">📤<br><span>Click to upload</span></div><input type="file" accept="image/*" onchange="loadPhoto(event,'o-photo-ph','o')"></div>
+        </div>
+      </div>
+      <div>
+        <div class="card"><div class="ct">📐 Size</div>
+          <div class="checks" id="o-sg">
+            <label class="ci"><input type="checkbox" value="6 inch"> 6 inch <span style="font-size:10px;color:#aaa">(5-10 srv)</span></label>
+            <label class="ci"><input type="checkbox" value="8 inch"> 8 inch <span style="font-size:10px;color:#aaa">(15-20 srv)</span></label>
+            <label class="ci"><input type="checkbox" value="10 inch"> 10 inch <span style="font-size:10px;color:#aaa">(25-30 srv)</span></label>
+          </div>
+          <div style="margin-top:10px;margin-bottom:4px;font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.4px">Tiers</div>
+          <div class="tg" id="o-tg"><div class="tb on" onclick="oPickTier(this)">1 tier</div><div class="tb" onclick="oPickTier(this)">2 tiers</div><div class="tb" onclick="oPickTier(this)">3 tiers</div></div>
+        </div>
+        <div class="card"><div class="ct">⬟ Shape</div>
+          <div class="sbg" id="o-sbg"><div class="sb on" data-shape="Round" onclick="oPickShape(this)">⬤</div><div class="sb" data-shape="Heart" onclick="oPickShape(this)">♡</div></div>
+          <div style="font-size:11px;color:#aaa">Selected: <span id="o-slbl">Round</span></div>
+        </div>
+        <div class="card"><div class="ct">🍰 Flavor</div>
+          <div class="checks" id="o-flg">
+            <label class="ci"><input type="checkbox" value="Chocolate"> Chocolate</label>
+            <label class="ci"><input type="checkbox" value="Vanilla"> Vanilla</label>
+            <label class="ci"><input type="checkbox" value="Strawberry"> Strawberry</label>
+            <label class="ci"><input type="checkbox" value="Red Velvet"> Red Velvet</label>
+            <label class="ci"><input type="checkbox" value="Lemon"> Lemon</label>
+            <label class="ci"><input type="checkbox" value="Chocolate and Vanilla (8in+)"> Choc &amp; Vanilla <span style="font-size:10px;color:#aaa">(8in+)</span></label>
+            <label class="ci"><input type="checkbox" value="Strawberry and Vanilla (8in+)"> Straw &amp; Vanilla <span style="font-size:10px;color:#aaa">(8in+)</span></label>
+          </div>
+        </div>
+        <div class="card"><div class="ct">🥧 Filling</div>
+          <div class="checks" id="o-fig">
+            <label class="ci"><input type="checkbox" value="Cream Cheese"> Cream Cheese</label>
+            <label class="ci"><input type="checkbox" value="Dulce de Leche"> Dulce de Leche</label>
+            <label class="ci"><input type="checkbox" value="Strawberry and Whipped Cream"> Strawberry &amp; Whipped Cream</label>
+            <label class="ci"><input type="checkbox" value="Strawberry Jam"> Strawberry Jam</label>
+            <label class="ci"><input type="checkbox" value="Fresh Strawberry"> Fresh Strawberry</label>
+            <label class="ci"><input type="checkbox" value="Nutella"> Nutella</label>
+          </div>
+        </div>
+        <div class="card"><div class="ct">💵 Payment & profit</div>
+          <div class="mbox">
+            <div class="mr"><span>Price charged</span><input type="number" id="o-total" placeholder="0.00" min="0" step="0.01" oninput="oCalc()"></div>
+            <div class="mr"><span>Deposit (−)</span><input type="number" id="o-dep" placeholder="0.00" min="0" step="0.01" oninput="oCalc()"></div>
+            <div class="divl"></div>
+            <div class="mr" style="font-size:15px;font-weight:600"><span>Balance due</span><span id="o-bal" style="color:var(--pk)">$0.00</span></div>
+          </div>
+          <div class="dep-row">
+            <span class="dst recv" id="o-recv" onclick="togDep()">✓ Deposit received</span>
+            <span class="dst pend" id="o-pend" style="display:none">⏳ Pending</span>
+          </div>
+          <div class="f" style="margin-top:8px"><label>Deposit date</label><input id="o-depdate" type="date"></div>
+          <div style="font-size:11px;color:#aaa;margin-bottom:5px">Payment method</div>
+          <div class="pg" id="o-pg"><button class="pb" onclick="togP(this)">Zelle</button><button class="pb" onclick="togP(this)">Apple Pay</button><button class="pb" onclick="togP(this)">Venmo</button><button class="pb" onclick="togP(this)">PayPal</button><button class="pb" onclick="togP(this)">Cash</button></div>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid #f0dde0">
+            <div style="font-size:12px;font-weight:500;color:var(--pk);margin-bottom:3px">Extra cost — this order only</div>
+            <div style="font-size:11px;color:#aaa;margin-bottom:8px">For ingredients specific to this cake, not part of weekly grocery run.</div>
+            <div class="mr"><span style="font-size:13px">Extra cost ($)</span><input type="number" id="o-extra" placeholder="0.00" min="0" step="0.01" style="width:90px;text-align:right;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid #e8d5d8;background:#fff;color:#1a1a1a;outline:none;font-family:'DM Sans',sans-serif"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-wa" onclick="sendWA(null)">💬 Send WhatsApp confirmation</button>
+    <button class="btn-pk" onclick="saveOrder()">💾 Save order</button>
+    <button class="btn-sec" onclick="clearOwnerForm()">↺ Clear form</button>
+  </div>
+
+  <div id="tab-inbox" class="panel"><div id="inbox-list"></div></div>
+
+  <div id="tab-orders" class="panel">
+    <div class="filter-bar">
+      <input type="text" id="o-srch" placeholder="Search name, flavor, notes…" oninput="renderOrders()">
+      <select id="o-sort" onchange="renderOrders()"><option value="asc">Date ↑ oldest</option><option value="desc">Date ↓ newest</option></select>
+      <select id="o-sf" onchange="renderOrders()"><option value="">All statuses</option><option value="pending">🟡 Pending</option><option value="inprogress">🔵 In progress</option><option value="ready">🟢 Ready</option><option value="delivered">⚪ Delivered</option></select>
+    </div>
+    <div id="urgent-box"></div>
+    <div id="orders-list"></div>
+  </div>
+
+  <div id="tab-finance" class="panel">
+    <div class="fin-metrics" id="fin-totals"></div>
+    <div class="view-toggle">
+      <button class="vtbtn on" id="vt-list" onclick="switchFinView('list')">📋 List</button>
+      <button class="vtbtn" id="vt-cal" onclick="switchFinView('calendar')">📆 Calendar</button>
+    </div>
+    <div id="fin-list-view"><div id="fin-weeks"></div></div>
+    <div id="fin-cal-view" style="display:none">
+      <div class="cal-wrap">
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="calPrev()">‹</button>
+          <span class="cal-title" id="cal-title"></span>
+          <button class="cal-nav-btn" onclick="calNext()">›</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div id="cal-legend"></div>
+        <div class="cal-detail" id="cal-detail"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-settings" class="panel">
+    <div class="card">
+      <div class="settings-title">🏪 Business</div>
+      <div class="f"><label>Business name</label><input id="s-bname" placeholder="Sweetscape"></div>
+      <div class="f"><label>Default pickup address</label><input id="s-addr" placeholder="123 Main St, Charlotte NC"></div>
+      <button class="btn-pk" style="max-width:180px" onclick="saveBizAll()">✓ Save</button>
+    </div>
+    <div class="card">
+      <div class="settings-title">💬 WhatsApp — Order Confirmed template</div>
+      <div style="font-size:11px;color:#aaa;margin-bottom:8px">Se envía cuando aceptas un pedido. Click en las variables para insertarlas.</div>
+      <textarea class="wa-tmpl" id="s-wa-confirmed"></textarea>
+      <div class="vars-row" id="vars-confirmed"></div>
+      <button class="btn-pk" style="max-width:180px;margin-top:4px" onclick="saveTmpl('confirmed')">✓ Save template</button>
+    </div>
+    <div class="card">
+      <div class="settings-title">✅ WhatsApp — Order Ready template</div>
+      <div style="font-size:11px;color:#aaa;margin-bottom:8px">Se envía cuando el pastel está listo. Usa {address} para la dirección de pickup.</div>
+      <textarea class="wa-tmpl" id="s-wa-ready"></textarea>
+      <div class="vars-row" id="vars-ready"></div>
+      <button class="btn-pk" style="max-width:180px;margin-top:4px" onclick="saveTmpl('ready')">✓ Save template</button>
+    </div>
+    <div class="card">
+      <div class="settings-title">🔒 Change password</div>
+      <div class="f"><label>Current password</label><input type="password" id="s-pw-cur" placeholder="Current"></div>
+      <div class="f"><label>New password</label><input type="password" id="s-pw-new" placeholder="New"></div>
+      <div class="f"><label>Confirm</label><input type="password" id="s-pw-conf" placeholder="Confirm"></div>
+      <div style="font-size:12px;color:#dc2626;min-height:16px;margin-bottom:8px" id="s-pw-err"></div>
+      <button class="btn-pk" style="max-width:200px" onclick="changePw()">🔒 Update</button>
+    </div>
+    <div class="card">
+      <div class="settings-title">🖨️ Print</div>
+      <button class="btn-sec" style="max-width:180px;margin-top:0" onclick="window.print()">Print summary</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- MODALS -->
+
+<!-- TICKET RECIPE VIEW -->
+<div class="modal-bg" id="modal-ticket">
+  <div class="modal" style="max-width:480px">
+    <div id="tk-hdr" style="background:linear-gradient(135deg,#8b1a2e,#a82040);color:#fff;padding:1.25rem 1.5rem;text-align:center;border-radius:12px 12px 0 0">
+      <div id="tk-ref" style="font-size:10px;opacity:.7;font-family:monospace;margin-bottom:4px;letter-spacing:1px">ORDER #SC-000000</div>
+      <div id="tk-brand" style="font-family:'Playfair Display',serif;font-size:18px;margin-bottom:10px">Sweetscape</div>
+      <div style="display:flex;justify-content:center;gap:5px;flex-wrap:wrap" id="tk-pills">
+        <span onclick="tkSt('pending')" style="font-size:11px;padding:4px 12px;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);font-weight:500">🟡 Pending</span>
+        <span onclick="tkSt('inprogress')" style="font-size:11px;padding:4px 12px;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);font-weight:500">🔵 In progress</span>
+        <span onclick="tkSt('ready')" style="font-size:11px;padding:4px 12px;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);font-weight:500">🟢 Ready</span>
+        <span onclick="tkSt('delivered')" style="font-size:11px;padding:4px 12px;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);font-weight:500">⚪ Delivered</span>
+      </div>
+    </div>
+    <div style="overflow-y:auto;max-height:55vh">
+      <div id="tk-photo" style="display:none;padding:.75rem 1.2rem"><img id="tk-photo-img" style="max-width:100%;max-height:160px;border-radius:8px;display:block;margin:0 auto"></div>
+      <div style="padding:.8rem 1.2rem;border-bottom:1px solid #f0dde0">
+        <div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:.6px;margin-bottom:.4rem;font-weight:500">👤 Client</div>
+        <div id="tk-client"></div>
+      </div>
+      <div style="padding:.8rem 1.2rem;border-bottom:1px solid #f0dde0">
+        <div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:.6px;margin-bottom:.4rem;font-weight:500">🎂 Cake specs</div>
+        <div id="tk-specs"></div>
+      </div>
+      <div style="padding:.8rem 1.2rem;border-bottom:1px solid #f0dde0">
+        <div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:.6px;margin-bottom:.4rem;font-weight:500">🍰 Flavor</div>
+        <div id="tk-flavor" style="font-size:22px;font-weight:600;color:var(--pk);text-align:center;padding:.35rem 0">—</div>
+      </div>
+      <div style="padding:.8rem 1.2rem;border-bottom:1px solid #f0dde0">
+        <div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:.6px;margin-bottom:.4rem;font-weight:500">🥧 Filling</div>
+        <div id="tk-filling" style="font-size:22px;font-weight:600;color:var(--pk);text-align:center;padding:.35rem 0">—</div>
+      </div>
+      <div style="padding:.8rem 1.2rem;border-bottom:1px solid #f0dde0">
+        <div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:.6px;margin-bottom:.4rem;font-weight:500">📝 Notes & allergies</div>
+        <div id="tk-notes"></div>
+      </div>
+      <div style="padding:.8rem 1.2rem">
+        <div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:.6px;margin-bottom:.4rem;font-weight:500">💵 Payment</div>
+        <div id="tk-pay"></div>
+      </div>
+    </div>
+    <div id="tk-actions" style="display:flex;gap:5px;flex-wrap:wrap;padding:.75rem 1.2rem;background:#fdf5f6;border-top:1px solid #f0dde0;border-radius:0 0 12px 12px"></div>
+  </div>
+</div>
+
+<!-- CONFIRMED NOTIFICATION -->
+<div class="modal-bg" id="modal-confirmed">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-head"><h3>💬 Order confirmed — send notification</h3><button class="modal-close" onclick="closeModal('modal-confirmed')">✕</button></div>
+    <div class="modal-body">
+      <div style="background:#fdf5f6;border-radius:8px;padding:.75rem 1rem;font-size:12px;line-height:1.7;white-space:pre-wrap;color:#1a1a1a;max-height:200px;overflow-y:auto;border:1px solid var(--pkm)" id="confirmed-preview"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="mf-btn sec" onclick="closeModal('modal-confirmed')">Cancel</button>
+      <button class="mf-btn ig" onclick="doConfirmedIG()">📸 Copy + Instagram</button>
+      <button class="mf-btn wa" onclick="doConfirmedWA()">💬 WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- READY NOTIFICATION -->
+<div class="modal-bg" id="modal-ready">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-head"><h3>✅ Order ready — send notification</h3><button class="modal-close" onclick="closeModal('modal-ready')">✕</button></div>
+    <div class="modal-body">
+      <div class="f"><label>Pickup address for this message</label><input id="ready-addr" placeholder="123 Main St, Charlotte NC"></div>
+      <div style="font-size:11px;color:#aaa;margin-bottom:8px;margin-top:-4px">Pre-filled from Settings. Edit if needed.</div>
+      <div style="background:#fdf5f6;border-radius:8px;padding:.75rem 1rem;font-size:12px;line-height:1.7;white-space:pre-wrap;color:#1a1a1a;max-height:180px;overflow-y:auto;border:1px solid var(--pkm)" id="ready-preview"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="mf-btn sec" onclick="closeModal('modal-ready')">Cancel</button>
+      <button class="mf-btn ig" onclick="doReadyIG()">📸 Copy + Instagram</button>
+      <button class="mf-btn gr" onclick="doReadyWA()">💬 WhatsApp</button>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="modal-edit">
+  <div class="modal">
+    <div class="modal-head"><h3>Edit order</h3><button class="modal-close" onclick="closeModal('modal-edit')">✕</button></div>
+    <div class="modal-body">
+      <div class="g2"><div class="f"><label>Client name</label><input id="e-name"></div><div class="f"><label>Phone</label><input id="e-phone"></div></div>
+      <div class="g2"><div class="f"><label>Instagram</label><input id="e-insta"></div><div class="f"><label>Date</label><input id="e-date" type="date"></div></div>
+      <div class="g2"><div class="f"><label>Time</label><input id="e-time" type="time"></div><div class="f"><label>Type</label><select id="e-type"><option>Pickup</option><option>Delivery</option></select></div></div>
+      <div class="g2"><div class="f"><label>Status</label><select id="e-status"><option value="pending">🟡 Pending</option><option value="inprogress">🔵 In progress</option><option value="ready">🟢 Ready</option><option value="delivered">⚪ Delivered</option></select></div><div class="f"><label>Shape</label><select id="e-shape"><option>Round</option><option>Heart</option></select></div></div>
+      <div class="g2"><div class="f"><label>Tiers</label><select id="e-tier"><option>1 tier</option><option>2 tiers</option><option>3 tiers</option></select></div><div class="f"><label>Size</label><input id="e-size"></div></div>
+      <div class="f"><label>Flavor</label><input id="e-flavor"></div>
+      <div class="f"><label>Filling</label><input id="e-filling"></div>
+      <div class="f"><label>Notes</label><textarea id="e-notes"></textarea></div>
+      <div class="f"><label>Allergies</label><input id="e-allergy"></div>
+      <div class="g2"><div class="f"><label>Total ($)</label><input id="e-total" type="number" step="0.01" oninput="editCalc()"></div><div class="f"><label>Deposit ($)</label><input id="e-dep" type="number" step="0.01" oninput="editCalc()"></div></div>
+      <div class="g2"><div class="f"><label>Extra cost ($)</label><input id="e-extra" type="number" step="0.01" placeholder="0.00"></div><div class="f"><label>Payment method</label><input id="e-pay"></div></div>
+      <div style="background:#faf5f6;border-radius:8px;padding:.75rem 1rem;margin-top:4px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#aaa">Balance due</span><span id="e-bal" style="color:var(--pk);font-weight:600">$0.00</span></div></div>
+    </div>
+    <div class="modal-footer"><button class="mf-btn sec" onclick="closeModal('modal-edit')">Cancel</button><button class="mf-btn pk" onclick="saveEdit()">Save changes</button></div>
+  </div>
+</div>
+<div class="modal-bg" id="modal-detail">
+  <div class="modal">
+    <div class="modal-head"><h3 id="det-title">Order detail</h3><button class="modal-close" onclick="closeModal('modal-detail')">✕</button></div>
+    <div class="modal-body">
+      <div id="det-photo" style="margin-bottom:12px;display:none"><img id="det-photo-img" style="max-width:100%;max-height:200px;border-radius:8px;display:block;margin:0 auto"></div>
+      <div id="det-body"></div>
+    </div>
+    <div class="modal-footer"><button class="mf-btn sec" onclick="closeModal('modal-detail')">Close</button><button class="mf-btn pk" id="det-wa-btn">💬 WhatsApp</button></div>
+  </div>
+</div>
+<div class="modal-bg" id="modal-confirm">
+  <div class="modal" style="max-width:320px">
+    <div class="modal-body" style="padding:1.5rem;text-align:center">
+      <div style="font-size:40px;margin-bottom:10px">🗑️</div>
+      <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--pk);margin-bottom:6px">Delete this order?</div>
+      <div style="font-size:12px;color:#aaa;margin-bottom:1.2rem">This cannot be undone.</div>
+      <div style="display:flex;gap:8px"><button class="mf-btn sec" style="flex:1" onclick="closeModal('modal-confirm')">Cancel</button><button class="mf-btn pk" style="flex:1;background:#dc2626;border-color:#dc2626" id="confirm-del-btn">Delete</button></div>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="modal-accept">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-head"><h3>Accept & set pricing</h3><button class="modal-close" onclick="closeModal('modal-accept')">✕</button></div>
+    <div class="modal-body">
+      <div class="g2"><div class="f"><label>Total price ($)</label><input id="a-total" type="number" step="0.01" placeholder="0.00" oninput="acceptCalc()"></div><div class="f"><label>Deposit ($)</label><input id="a-dep" type="number" step="0.01" placeholder="0.00" oninput="acceptCalc()"></div></div>
+      <div class="f"><label>Extra cost this order ($)</label><input id="a-extra" type="number" step="0.01" placeholder="0.00"></div>
+      <div style="background:#faf5f6;border-radius:8px;padding:.75rem 1rem"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#aaa">Balance due</span><span id="a-bal" style="color:var(--pk);font-weight:600">$0.00</span></div></div>
+    </div>
+    <div class="modal-footer"><button class="mf-btn sec" onclick="closeModal('modal-accept')">Cancel</button><button class="mf-btn pk" onclick="doAccept()">Accept order</button></div>
+  </div>
+</div>
+<div class="modal-bg" id="modal-status">
+  <div class="modal" style="max-width:300px">
+    <div class="modal-head"><h3>Update status</h3><button class="modal-close" onclick="closeModal('modal-status')">✕</button></div>
+    <div class="modal-body"><div style="display:flex;flex-direction:column;gap:8px">
+      <button class="abtn" style="justify-content:flex-start;padding:10px 14px;font-size:13px" onclick="setStatus('pending')">🟡 Pending</button>
+      <button class="abtn" style="justify-content:flex-start;padding:10px 14px;font-size:13px" onclick="setStatus('inprogress')">🔵 In progress</button>
+      <button class="abtn" style="justify-content:flex-start;padding:10px 14px;font-size:13px" onclick="setStatus('ready')">🟢 Ready</button>
+      <button class="abtn" style="justify-content:flex-start;padding:10px 14px;font-size:13px" onclick="setStatus('delivered')">⚪ Delivered</button>
+    </div></div>
+  </div>
+</div>
+<div id="sc-toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SB_URL='https://vqlbcpnetgfsqhlahqti.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZxbGJjcG5ldGdmc3FobGFocXRpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1MTgwNTQsImV4cCI6MjA5NjA5NDA1NH0.-xySR-tYUi3NluID8f7dFxHgTBvLUILUqVfmjzJ8oJw';
+const {createClient}=supabase;
+const db=createClient(SB_URL,SB_KEY);
+
+let PASS=localStorage.getItem('sc_pass')||'sweetscape2025';
+let BIZ_NAME=localStorage.getItem('sc_bizname')||'Sweetscape';
+let orders=[],inbox=[],weekData={};
+let oShape='Round',oTier='1 tier',oDep=true,cShape='Round',cTier='1 tier';
+let editingId=null,deletingId=null,acceptingId=null,statusId=null;
+let cPhotoData=null,oPhotoData=null;
+let calYear=new Date().getFullYear(),calMonth=new Date().getMonth(),finView='list';
+const SL={pending:'🟡 Pending',inprogress:'🔵 In progress',ready:'🟢 Ready',delivered:'⚪ Delivered'};
+const SC={pending:'s-pending',inprogress:'s-inprogress',ready:'s-ready',delivered:'s-delivered'};
+
+function toast(msg,type='info'){const t=document.getElementById('sc-toast');const c={info:'#1d4ed8',success:'#15803d',warning:'#b45309',danger:'#dc2626'};t.style.background=c[type]||c.info;t.textContent=msg;t.style.opacity='1';clearTimeout(t._t);t._t=setTimeout(()=>t.style.opacity='0',3000);}
+function safeJ(v,fb=[]){if(!v)return fb;if(Array.isArray(v))return v;try{return JSON.parse(v);}catch{return fb;}}
+function fmt$(n){return'$'+(n||0).toFixed(2);}
+
+function r2o(r){return{id:r.id,name:r.name||'',phone:r.phone||'',date:r.date||'',time:r.time||'',insta:r.insta||'',type:r.type||'Pickup',address:r.address||'',size:safeJ(r.size),tier:r.tier||'1 tier',shape:r.shape||'Round',flavor:safeJ(r.flavor),filling:safeJ(r.filling),notes:r.notes||'',allergy:r.allergy||'',status:r.status||'pending',total:parseFloat(r.total)||0,deposit:parseFloat(r.deposit)||0,balance:parseFloat(r.balance)||0,extraCost:parseFloat(r.extra_cost)||0,payment:r.payment||'',depReceived:r.dep_received||false,depDate:r.dep_date||'',photo:localStorage.getItem('sc_ph_'+r.id)||null,savedAt:r.saved_at};}
+function o2r(o){return{id:o.id,name:o.name,phone:o.phone||'',date:o.date||'',time:o.time||'',insta:o.insta||'',type:o.type||'Pickup',address:o.address||'',size:JSON.stringify(o.size||[]),tier:o.tier||'1 tier',shape:o.shape||'Round',flavor:JSON.stringify(o.flavor||[]),filling:JSON.stringify(o.filling||[]),notes:o.notes||'',allergy:o.allergy||'',status:o.status||'pending',total:o.total||0,deposit:o.deposit||0,balance:o.balance||0,extra_cost:o.extraCost||0,payment:o.payment||'',dep_received:o.depReceived||false,dep_date:o.depDate||''};}
+function r2i(r){return{id:r.id,name:r.name||'',phone:r.phone||'',date:r.date||'',time:r.time||'',insta:r.insta||'',type:r.type||'Pickup',address:r.address||'',size:safeJ(r.size),tier:r.tier||'1 tier',shape:r.shape||'Round',flavor:safeJ(r.flavor),filling:safeJ(r.filling),notes:r.notes||'',allergy:r.allergy||'',photo:localStorage.getItem('sc_iph_'+r.id)||null,submittedAt:r.submitted_at};}
+function i2r(o){return{id:o.id,name:o.name,phone:o.phone||'',date:o.date||'',time:o.time||'',insta:o.insta||'',type:o.type||'Pickup',address:o.address||'',size:JSON.stringify(o.size||[]),tier:o.tier||'1 tier',shape:o.shape||'Round',flavor:JSON.stringify(o.flavor||[]),filling:JSON.stringify(o.filling||[]),notes:o.notes||'',allergy:o.allergy||''};}
+
+async function sbSaveOrder(o){if(o.photo)localStorage.setItem('sc_ph_'+o.id,o.photo);const{error}=await db.from('orders').upsert(o2r(o),{onConflict:'id'});if(error)console.error(error);localStorage.setItem('sc_orders',JSON.stringify(orders));}
+async function sbDelOrder(id){await db.from('orders').delete().eq('id',id);localStorage.removeItem('sc_ph_'+id);localStorage.setItem('sc_orders',JSON.stringify(orders));}
+async function sbSaveInbox(o){if(o.photo)localStorage.setItem('sc_iph_'+o.id,o.photo);const{error}=await db.from('inbox').upsert(i2r(o),{onConflict:'id'});if(error)console.error(error);localStorage.setItem('sc_inbox',JSON.stringify(inbox));}
+async function sbDelInbox(id){await db.from('inbox').delete().eq('id',id);localStorage.setItem('sc_inbox',JSON.stringify(inbox));}
+async function sbSaveWeek(wk){const wd=weekData[wk]||{sharedCost:0,sharedNote:'',extras:[]};await db.from('week_data').upsert({week_key:wk,shared_cost:wd.sharedCost||0,shared_note:wd.sharedNote||'',extras:JSON.stringify(wd.extras||[])},{onConflict:'week_key'});localStorage.setItem('sc_weekdata',JSON.stringify(weekData));}
+
+async function init(){
+  toast('Loading data…','info');
+  try{
+    const[{data:od,error:e1},{data:id,error:e2},{data:wd,error:e3}]=await Promise.all([db.from('orders').select('*').order('saved_at',{ascending:false}),db.from('inbox').select('*').order('submitted_at',{ascending:false}),db.from('week_data').select('*')]);
+    orders=(!e1&&od)?od.map(r2o):JSON.parse(localStorage.getItem('sc_orders')||'[]');
+    inbox=(!e2&&id)?id.map(r2i):JSON.parse(localStorage.getItem('sc_inbox')||'[]');
+    weekData={};
+    if(!e3&&wd)wd.forEach(r=>{weekData[r.week_key]={sharedCost:r.shared_cost||0,sharedNote:r.shared_note||'',extras:safeJ(r.extras,[])};});
+    else weekData=JSON.parse(localStorage.getItem('sc_weekdata')||'{}');
+    toast('✓ Connected to database','success');
+  }catch(e){
+    console.error(e);
+    orders=JSON.parse(localStorage.getItem('sc_orders')||'[]');
+    inbox=JSON.parse(localStorage.getItem('sc_inbox')||'[]');
+    weekData=JSON.parse(localStorage.getItem('sc_weekdata')||'{}');
+    toast('Offline mode','warning');
+  }
+  updateBadge();
+}
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');}
+function goLock(){show('s-lock');document.getElementById('pw').value='';document.getElementById('pw-err').textContent='';setTimeout(()=>document.getElementById('pw').focus(),80);}
+function checkPw(){if(document.getElementById('pw').value===PASS){show('s-owner');init().then(()=>{renderOrders();renderInbox();renderFinance();});document.getElementById('s-bname').value=BIZ_NAME;document.getElementById('s-addr').value=localStorage.getItem('sc_addr')||'';loadTmpls();}else{document.getElementById('pw-err').textContent='Incorrect password.';document.getElementById('pw').value='';}}
+function goTab(id,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));el.classList.add('on');document.getElementById('tab-'+id).classList.add('on');if(id==='orders')renderOrders();if(id==='inbox')renderInbox();if(id==='finance')renderFinance();}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');}));
+
+function applyBizName(){['brand-name','nav-brand','receipt-brand'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=BIZ_NAME;});}
+function saveBizName(){BIZ_NAME=document.getElementById('s-bname').value.trim()||'Sweetscape';localStorage.setItem('sc_bizname',BIZ_NAME);applyBizName();toast('Business name updated!','success');}
+function changePw(){const cur=document.getElementById('s-pw-cur').value,nw=document.getElementById('s-pw-new').value,conf=document.getElementById('s-pw-conf').value,err=document.getElementById('s-pw-err');if(cur!==PASS){err.textContent='Current password is incorrect.';return;}if(nw.length<4){err.textContent='Password must be at least 4 characters.';return;}if(nw!==conf){err.textContent='Passwords do not match.';return;}PASS=nw;localStorage.setItem('sc_pass',PASS);err.textContent='';['s-pw-cur','s-pw-new','s-pw-conf'].forEach(i=>document.getElementById(i).value='');toast('Password updated!','success');}
+
+function cTogDel(){const d=document.querySelector('input[name=ct]:checked').value==='Delivery';document.getElementById('c-del').classList.toggle('show',d);document.getElementById('c-rp-pu').classList.toggle('on',!d);document.getElementById('c-rp-de').classList.toggle('on',d);}
+function oTogDel(){const d=document.querySelector('input[name=ot]:checked').value==='Delivery';document.getElementById('o-del').classList.toggle('show',d);document.getElementById('o-rp-pu').classList.toggle('on',!d);document.getElementById('o-rp-de').classList.toggle('on',d);}
+document.querySelectorAll('input[name=ct]').forEach(r=>r.addEventListener('change',cTogDel));
+document.querySelectorAll('input[name=ot]').forEach(r=>r.addEventListener('change',oTogDel));
+function cPickShape(el){document.querySelectorAll('#c-sbg .sb').forEach(b=>b.classList.remove('on'));el.classList.add('on');cShape=el.dataset.shape;document.getElementById('c-slbl').textContent=cShape;}
+function oPickShape(el){document.querySelectorAll('#o-sbg .sb').forEach(b=>b.classList.remove('on'));el.classList.add('on');oShape=el.dataset.shape;document.getElementById('o-slbl').textContent=oShape;}
+function cPickTier(el){document.querySelectorAll('#c-tg .tb').forEach(b=>b.classList.remove('on'));el.classList.add('on');cTier=el.textContent;}
+function oPickTier(el){document.querySelectorAll('#o-tg .tb').forEach(b=>b.classList.remove('on'));el.classList.add('on');oTier=el.textContent;}
+function togP(el){el.classList.toggle('on');}
+function togDep(){oDep=!oDep;document.getElementById('o-recv').style.display=oDep?'':'none';document.getElementById('o-pend').style.display=oDep?'none':'';}
+function gc(id){return[...document.querySelectorAll('#'+id+' input:checked')].map(c=>c.value);}
+function oCalc(){const t=parseFloat(document.getElementById('o-total').value)||0,d=parseFloat(document.getElementById('o-dep').value)||0;document.getElementById('o-bal').textContent='$'+Math.max(0,t-d).toFixed(2);}
+function editCalc(){const t=parseFloat(document.getElementById('e-total').value)||0,d=parseFloat(document.getElementById('e-dep').value)||0;document.getElementById('e-bal').textContent='$'+Math.max(0,t-d).toFixed(2);}
+function acceptCalc(){const t=parseFloat(document.getElementById('a-total').value)||0,d=parseFloat(document.getElementById('a-dep').value)||0;document.getElementById('a-bal').textContent='$'+Math.max(0,t-d).toFixed(2);}
+function loadPhoto(e,phId,who){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=ev=>{const img=ev.target.result;document.getElementById(phId).innerHTML=`<img src="${img}" style="max-width:100%;max-height:130px;border-radius:8px;display:block">`;if(who==='c')cPhotoData=img;else oPhotoData=img;};r.readAsDataURL(file);}
+function ensureWeek(k){if(!weekData[k])weekData[k]={sharedCost:0,sharedNote:'',extras:[]};}
+
+function showReceipt(data){
+  document.getElementById('receipt-brand').textContent=BIZ_NAME;
+  const rows=[['Name',data.name],['Date',data.date||'TBD'],['Time',data.time||'TBD'],['Type',data.type],['Size',(data.size||[]).join(', ')||'—'],['Shape',data.shape+' · '+data.tier],['Flavor',(data.flavor||[]).join(', ')||'—'],['Filling',(data.filling||[]).join(', ')||'—']];
+  if(data.allergy)rows.push(['Allergies',data.allergy]);
+  if(data.insta)rows.push(['Instagram',data.insta]);
+  document.getElementById('receipt-rows').innerHTML=rows.map(([l,v])=>`<div class="receipt-row"><span class="receipt-label">${l}</span><span class="receipt-val">${v}</span></div>`).join('');
+  const nb=document.getElementById('receipt-notes-box');
+  if(data.notes){nb.style.display='block';nb.textContent='"'+data.notes+'"';}else nb.style.display='none';
+  const il=document.getElementById('receipt-insta-line');
+  if(data.insta){il.style.display='';il.textContent='Find us: @sweetscapeeee';}else il.style.display='none';
+  document.getElementById('receipt-id').textContent='Order ref: SC-'+Date.now().toString().slice(-6);
+}
+
+async function submitClient(){
+  const name=document.getElementById('c-name').value.trim();if(!name){alert('Please enter your name');return;}
+  const data={id:Date.now(),name,phone:document.getElementById('c-phone').value.trim(),date:document.getElementById('c-date').value,time:document.getElementById('c-time').value,insta:document.getElementById('c-insta').value.trim(),type:document.querySelector('input[name=ct]:checked').value,address:document.getElementById('c-addr').value.trim(),size:gc('c-sg'),tier:cTier,shape:cShape,flavor:gc('c-flg'),filling:gc('c-fig'),notes:document.getElementById('c-notes').value.trim(),allergy:document.getElementById('c-allergy').value.trim(),photo:cPhotoData,submittedAt:new Date().toISOString()};
+  inbox.unshift(data);
+  await sbSaveInbox(data);
+  updateBadge();
+  showReceipt(data);
+  document.getElementById('client-form').style.display='none';
+  document.getElementById('client-success').style.display='block';
+  cPhotoData=null;
+}
+function resetClient(){
+  document.getElementById('client-form').style.display='';document.getElementById('client-success').style.display='none';
+  ['c-name','c-phone','c-time','c-date','c-notes','c-allergy','c-addr','c-insta'].forEach(i=>document.getElementById(i).value='');
+  document.querySelectorAll('#c-sg input,#c-flg input,#c-fig input').forEach(c=>c.checked=false);
+  document.querySelectorAll('#c-sbg .sb').forEach(b=>b.classList.remove('on'));document.querySelector('#c-sbg .sb').classList.add('on');cShape='Round';document.getElementById('c-slbl').textContent='Round';
+  document.querySelectorAll('#c-tg .tb').forEach(b=>b.classList.remove('on'));document.querySelector('#c-tg .tb').classList.add('on');cTier='1 tier';
+  document.querySelector('input[name=ct][value=Pickup]').checked=true;document.getElementById('c-del').classList.remove('show');document.getElementById('c-rp-pu').classList.add('on');document.getElementById('c-rp-de').classList.remove('on');
+  document.getElementById('c-photo-ph').innerHTML='📤<br><span>Click to upload</span>';cPhotoData=null;
+}
+
+async function saveOrder(){
+  const name=document.getElementById('o-name').value.trim();if(!name){alert('Enter client name');return;}
+  const t=parseFloat(document.getElementById('o-total').value)||0,d=parseFloat(document.getElementById('o-dep').value)||0,x=parseFloat(document.getElementById('o-extra').value)||0;
+  const pay=[...document.querySelectorAll('#o-pg .pb.on')].map(b=>b.textContent).join(', ');
+  const order={id:Date.now(),name,phone:document.getElementById('o-phone').value.trim(),date:document.getElementById('o-date').value,time:document.getElementById('o-time').value,insta:document.getElementById('o-insta').value.trim(),type:document.querySelector('input[name=ot]:checked').value,address:document.getElementById('o-addr').value.trim(),size:gc('o-sg'),tier:oTier,shape:oShape,flavor:gc('o-flg'),filling:gc('o-fig'),notes:document.getElementById('o-notes').value.trim(),allergy:document.getElementById('o-allergy').value.trim(),photo:oPhotoData,status:document.getElementById('o-status').value||'pending',total:t,deposit:d,balance:parseFloat(Math.max(0,t-d).toFixed(2)),extraCost:x,payment:pay,depReceived:oDep,depDate:document.getElementById('o-depdate').value,savedAt:new Date().toISOString()};
+  orders.unshift(order);
+  await sbSaveOrder(order);
+  toast('✓ Order saved!','success');
+  clearOwnerForm();
+  goTab('orders',document.querySelectorAll('.tab')[2]);
+}
+
+function sendWA(o){
+  let n,fl,fi,sz,dt,tm,t,d,tp,sh,ti;
+  if(o){n=o.name;fl=(o.flavor||[]).join(', ')||'—';fi=(o.filling||[]).join(', ')||'—';sz=(o.size||[]).join(', ')||'—';dt=o.date;tm=o.time;t=o.total||0;d=o.deposit||0;tp=o.type;sh=o.shape;ti=o.tier;}
+  else{n=document.getElementById('o-name').value.trim()||'Client';fl=gc('o-flg').join(', ')||'—';fi=gc('o-fig').join(', ')||'—';sz=gc('o-sg').join(', ')||'—';dt=document.getElementById('o-date').value;tm=document.getElementById('o-time').value;t=parseFloat(document.getElementById('o-total').value)||0;d=parseFloat(document.getElementById('o-dep').value)||0;tp=document.querySelector('input[name=ot]:checked').value;sh=oShape;ti=oTier;}
+  const msg=`Hi ${n}! 🎂 Your ${BIZ_NAME} order is confirmed:
+• Cake: ${sz} · ${sh} · ${ti}
+• Flavor: ${fl}
+• Filling: ${fi}
+• Date: ${dt||'TBD'}${tm?' · '+tm:''}
+• Type: ${tp}
+• Total: $${Number(t).toFixed(2)} · Deposit: $${Number(d).toFixed(2)}
+• Balance due: $${Math.max(0,t-d).toFixed(2)}
+
+Thank you for choosing ${BIZ_NAME}! 🩷`;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+
+function getWeekKey(ds){if(!ds)return'no-date';const d=new Date(ds+'T00:00:00');const day=d.getDay();const diff=d.getDate()-day+(day===0?-6:1);const mon=new Date(d);mon.setDate(diff);mon.setHours(0,0,0,0);const sun=new Date(mon);sun.setDate(sun.getDate()+6);return mon.toISOString().slice(0,10)+'_'+sun.toISOString().slice(0,10);}
+function weekLabel(k){if(k==='no-date')return'No date assigned';const[s,e]=k.split('_');const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});return`Week of ${fmt(s)} – ${fmt(e)}`;}
+function dateShort(ds){if(!ds)return'—';return new Date(ds+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
+function dateUrg(ds){if(!ds)return'';const today=new Date();today.setHours(0,0,0,0);const d=new Date(ds+'T00:00:00');const diff=Math.round((d-today)/86400000);if(diff===0||diff===1)return'dt-today';if(diff<0)return'dt-past';if(diff<=6)return'dt-soon';return'';}
+function toggleWB(id){const el=document.getElementById(id);if(el)el.classList.toggle('closed');}
+
+function renderOrders(){
+  const q=(document.getElementById('o-srch')||{value:''}).value.toLowerCase();
+  const sort=(document.getElementById('o-sort')||{value:'asc'}).value;
+  const sf=(document.getElementById('o-sf')||{value:''}).value;
+  let list=orders.filter(o=>{const mq=o.name.toLowerCase().includes(q)||(o.flavor&&o.flavor.join(' ').toLowerCase().includes(q))||(o.notes&&o.notes.toLowerCase().includes(q));const ms=!sf||(o.status||'pending')===sf;return mq&&ms;});
+  list.sort((a,b)=>{const da=a.date||'9999',db=b.date||'9999';return sort==='asc'?(da<db?-1:1):(da>db?-1:1);});
+  const urgents=orders.filter(o=>{if(!o.date||o.status==='delivered')return false;const d=new Date(o.date+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/86400000)<=1&&Math.round((d-t)/86400000)>=0;});
+  document.getElementById('urgent-box').innerHTML=urgents.length?`<div class="urgent">⏰ <strong>${urgents.length} order${urgents.length>1?'s':''}</strong> due in the next 48 hours</div>`:'';
+  if(!list.length){document.getElementById('orders-list').innerHTML='<div class="empty">🎂<br><br>No orders found</div>';return;}
+  const weeks={};
+  list.forEach(o=>{const k=getWeekKey(o.date);if(!weeks[k])weeks[k]=[];weeks[k].push(o);});
+  let html='';
+  for(const[wk,wOrds]of Object.entries(weeks)){
+    const wkId=wk.replace(/_/g,'-');
+    html+=`<div class="week-block"><div class="week-hdr" onclick="toggleWB('wbo-${wkId}')"><span style="font-size:13px;font-weight:500">📅 ${weekLabel(wk)}</span><span style="font-size:11px;color:#aaa">${wOrds.length} order${wOrds.length>1?'s':''} ▾</span></div><div class="week-body" id="wbo-${wkId}">`;
+    wOrds.forEach(o=>{
+      const urg=dateUrg(o.date);const st=o.status||'pending';
+      html+=`<div class="ocard"><div class="ocard-top"><div>
+        <div class="on-name">${o.name}${o.phone?` <span style="font-size:11px;color:#aaa;font-weight:400">· ${o.phone}</span>`:''}${o.insta?` <span class="insta-badge">📸 ${o.insta}</span>`:''}${urg?` <span class="dtag ${urg}">${urg==='dt-past'?'OVERDUE':urg==='dt-today'?'TODAY':'SOON'}</span>`:''}</div>
+        <div style="margin-top:4px"><span class="status-badge ${SC[st]||'s-pending'}">${SL[st]||'🟡 Pending'}</span></div>
+        <div class="on-det" style="margin-top:4px">${dateShort(o.date)}${o.time?' · '+o.time:''} · ${o.type||''}${o.size&&o.size.length?' · '+(Array.isArray(o.size)?o.size.join(', '):o.size):''}${o.shape?' · '+o.shape:''} · ${o.tier||'1 tier'}</div>
+        ${o.flavor&&o.flavor.length?`<div class="on-det">${Array.isArray(o.flavor)?o.flavor.join(', '):o.flavor}${o.filling&&o.filling.length?' | '+(Array.isArray(o.filling)?o.filling.join(', '):o.filling):''}${'</div>'}`:'' }
+        ${o.allergy?`<div class="on-det" style="color:#b45309">⚠️ ${o.allergy}</div>`:''}
+        ${o.notes?`<div class="on-note">${o.notes}</div>`:''}
+      </div><div class="on-right">
+        <div class="on-bal">${fmt$(o.balance)}</div>
+        <div style="font-size:10px;color:#aaa">total ${fmt$(o.total)}</div>
+        <div style="font-size:10px;margin-top:2px">${o.depReceived?'<span style="color:#15803d">dep ✓</span>':'<span style="color:#b45309">dep ⏳</span>'}</div>
+      </div></div>
+      <div class="ocard-actions">
+        <button class="abtn" onclick="openTicket(${o.id})">🎂 View ticket</button>
+        <button class="abtn" onclick="openEdit(${o.id})">✏️ Edit</button>
+        <button class="abtn" onclick="openStatusModal(${o.id})">🔄 Status</button>
+        <button class="abtn" onclick="openConfirmedModal(${o.id})">💬 Confirmed</button>${st==='ready'?`<button class="abtn" style="background:#f0fdf4;color:#15803d;border-color:#86efac" onclick="openReadyModal(${o.id})">✅ Ready</button>`:''}
+        <button class="abtn danger" onclick="openDelete(${o.id})">🗑 Delete</button>
+      </div></div>`;
+    });
+    html+='</div></div>';
+  }
+  document.getElementById('orders-list').innerHTML=html;
+}
+
+function renderFinance(){
+  const aI=orders.reduce((s,o)=>s+(o.total||0),0);
+  const aS=Object.values(weekData).reduce((s,w)=>s+(w.sharedCost||0),0);
+  const aE=orders.reduce((s,o)=>s+(o.extraCost||0),0);
+  const aO=Object.values(weekData).reduce((s,w)=>s+(w.extras||[]).reduce((a,e)=>a+(parseFloat(e.amt)||0),0),0);
+  const net=aI-aS-aE-aO;const margin=aI>0?(net/aI)*100:0;
+  document.getElementById('fin-totals').innerHTML=`
+    <div class="fin-met"><div class="fin-ml">Revenue</div><div class="fin-mv" style="color:#15803d">${fmt$(aI)}</div></div>
+    <div class="fin-met"><div class="fin-ml">Shared costs</div><div class="fin-mv" style="color:#dc2626">${fmt$(aS)}</div></div>
+    <div class="fin-met"><div class="fin-ml">Order extras</div><div class="fin-mv" style="color:#dc2626">${fmt$(aE)}</div></div>
+    <div class="fin-met"><div class="fin-ml">Other expenses</div><div class="fin-mv" style="color:#dc2626">${fmt$(aO)}</div></div>
+    <div class="fin-met"><div class="fin-ml">Net profit</div><div class="fin-mv" style="color:${net>=0?'#15803d':'#dc2626'}">${fmt$(net)}</div></div>
+    <div class="fin-met"><div class="fin-ml">Avg margin</div><div class="fin-mv">${margin.toFixed(1)}%</div></div>`;
+  if(finView==='list')renderFinList();else renderCalendar();
+}
+
+function switchFinView(v){finView=v;document.getElementById('vt-list').classList.toggle('on',v==='list');document.getElementById('vt-cal').classList.toggle('on',v==='calendar');document.getElementById('fin-list-view').style.display=v==='list'?'block':'none';document.getElementById('fin-cal-view').style.display=v==='calendar'?'block':'none';if(v==='calendar')renderCalendar();else renderFinList();}
+
+function renderFinList(){
+  if(!orders.length){document.getElementById('fin-weeks').innerHTML='<div class="empty">💰<br><br>No financial data yet</div>';return;}
+  const weeks={};
+  [...orders].sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:1).forEach(o=>{const k=getWeekKey(o.date);if(!weeks[k])weeks[k]=[];weeks[k].push(o);});
+  let html='';
+  for(const[wk,wOrds]of Object.entries(weeks)){
+    ensureWeek(wk);const wd=weekData[wk];
+    const wI=wOrds.reduce((s,o)=>s+(o.total||0),0);
+    const wS=wd.sharedCost||0,wE=wOrds.reduce((s,o)=>s+(o.extraCost||0),0),wO=(wd.extras||[]).reduce((s,e)=>s+(parseFloat(e.amt)||0),0);
+    const wC=wS+wE+wO,wN=wI-wC,wM=wI>0?(wN/wI)*100:0;
+    const bc=wM>=50?'#15803d':wM>=25?'#b45309':'#dc2626';
+    const wkId=wk.replace(/_/g,'-');
+    html+=`<div class="fin-week"><div class="fin-week-hdr" onclick="toggleWB('fwb-${wkId}')">
+      <span style="font-size:13px;font-weight:500">📅 ${weekLabel(wk)}</span>
+      <div style="display:flex;gap:8px;font-size:12px;flex-wrap:wrap" id="fwhdr-${wkId}">
+        <span style="color:#15803d">+${fmt$(wI)}</span><span style="color:#dc2626">−${fmt$(wC)}</span>
+        <span style="font-weight:600;color:${wN>=0?'#15803d':'#dc2626'}">=${fmt$(wN)}</span><span style="color:#aaa">▾</span>
+      </div></div>
+    <div class="fin-week-body" id="fwb-${wkId}">
+      <div class="ps-grid">
+        <div class="ps-box"><div class="ps-label">Income</div><div class="ps-val" id="wI-${wkId}" style="color:#15803d">${fmt$(wI)}</div></div>
+        <div class="ps-box"><div class="ps-label">Total costs</div><div class="ps-val" id="wC-${wkId}" style="color:#dc2626">${fmt$(wC)}</div></div>
+        <div class="ps-box"><div class="ps-label">Net profit</div><div class="ps-val" style="color:${wN>=0?'#15803d':'#dc2626'}">${wN>=0?'+':''}${fmt$(wN)}</div></div>
+        <div class="ps-box"><div class="ps-label">Margin</div><div class="ps-val" style="color:${bc}">${wM.toFixed(1)}%</div></div>
+      </div>
+      <div class="pbar-wrap"><div class="pbar-label"><span>Profit margin</span><span style="font-weight:600;color:${bc}">${wM>=50?'Great 💪':wM>=25?'Decent':'Low — review costs'}</span></div><div class="pbar-track"><div class="pbar-fill" style="width:${Math.min(100,Math.max(0,wM)).toFixed(1)}%;background:${bc}"></div></div></div>
+      <div class="sc-box">
+        <div class="sc-title">🛒 Shared grocery cost</div>
+        <div class="sc-sub">Lo que gastaste en el super para los ${wOrds.length} pedido${wOrds.length>1?'s':''} de esta semana.</div>
+        <div class="sc-row"><span style="font-weight:600;color:var(--pk)">$</span><input type="number" placeholder="0.00" min="0" step="0.01" value="${wS||''}" oninput="liveShared('${wk}',this.value)" onblur="saveShared('${wk}',this.value)"></div>
+        <div class="f" style="margin-top:8px"><label>Note</label><input type="text" placeholder="e.g. Walmart run for 3 cakes" value="${wd.sharedNote||''}" onchange="updateSharedNote('${wk}',this.value)"></div>
+        ${wOrds.length>1?`<div class="per-note">Split per order: <span>${fmt$(wS/wOrds.length)} each</span></div>`:''}
+      </div>
+      <div style="margin-bottom:1rem">
+        <div style="font-size:11px;font-weight:500;color:#aaa;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px">Orders this week</div>
+        ${wOrds.map(o=>{const ex=o.extraCost||0,shared=wOrds.length>0?wS/wOrds.length:0;const oP=(o.total||0)-shared-ex,oM=(o.total||0)>0?(oP/(o.total||0))*100:0;const pc=oM>=50?'pill-g':oM>=25?'pill-w':'pill-b';return`<div class="mo-card"><div><div style="font-weight:500;font-size:13px">${o.name}${o.insta?` <span class="insta-badge" style="font-size:10px">📸 ${o.insta}</span>`:''}</div><div style="font-size:11px;color:#aaa">${dateShort(o.date)} · ${SL[o.status||'pending']}</div><div style="font-size:11px;color:#888">🛒 Shared: ${fmt$(shared)}</div>${ex>0?`<div style="font-size:11px;color:#b45309">➕ Extra: ${fmt$(ex)}</div>`:''}</div><div style="text-align:right"><div style="font-weight:600;font-size:13px">${fmt$(o.total)}</div><div><span class="pill ${pc}">profit ${fmt$(oP)} · ${oM.toFixed(1)}%</span></div>${o.balance>0?`<div style="font-size:10px;color:#b45309">bal ${fmt$(o.balance)}</div>`:''}</div></div>`;}).join('')}
+      </div>
+      <div class="exp-section">
+        <div class="exp-title-row"><span class="exp-section-label">📋 Other expenses</span><button class="add-exp-btn" onclick="addExpNew('${wk}')">+ Add</button></div>
+        <div id="expl-${wkId}">${(wd.extras||[]).map((e,i)=>`<div class="exp-row"><input type="text" placeholder="Description" value="${e.desc||''}" onchange="updExp('${wk}',${i},'desc',this.value)"><input type="number" class="amt" placeholder="0.00" value="${e.amt||''}" step="0.01" oninput="liveExp('${wk}',${i},'amt',this.value)" onblur="saveExp('${wk}',${i},'amt',this.value)"><button class="exp-del" onclick="delExpNew('${wk}',${i})">✕</button></div>`).join('')}</div>
+      </div>
+    </div></div>`;
+  }
+  document.getElementById('fin-weeks').innerHTML=html;
+}
+
+function getWFD(wk){ensureWeek(wk);const wOrds=orders.filter(o=>getWeekKey(o.date)===wk);const wd=weekData[wk];const income=wOrds.reduce((s,o)=>s+(o.total||0),0);const shared=wd.sharedCost||0,extras=wOrds.reduce((s,o)=>s+(o.extraCost||0),0),other=(wd.extras||[]).reduce((s,e)=>s+(parseFloat(e.amt)||0),0);const cost=shared+extras+other,net=income-cost,margin=income>0?(net/income)*100:0;return{income,cost,net,margin,count:wOrds.length,orders:wOrds,wd};}
+function calPrev(){calMonth--;if(calMonth<0){calMonth=11;calYear--;}renderCalendar();}
+function calNext(){calMonth++;if(calMonth>11){calMonth=0;calYear++;}renderCalendar();}
+function renderCalendar(){
+  const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  document.getElementById('cal-title').textContent=MONTHS[calMonth]+' '+calYear;
+  const firstDay=new Date(calYear,calMonth,1);let startDow=firstDay.getDay();if(startDow===0)startDow=7;
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  const today=new Date();today.setHours(0,0,0,0);
+  const dayMap={};
+  orders.forEach(o=>{if(!o.date)return;const d=new Date(o.date+'T00:00:00');if(d.getFullYear()===calYear&&d.getMonth()===calMonth){const k=d.getDate();if(!dayMap[k])dayMap[k]=[];dayMap[k].push(o);}});
+  let html='';
+  DAYS.forEach(d=>{html+=`<div class="cal-head">${d}</div>`;});
+  for(let i=1;i<startDow;i++)html+='<div class="cal-day empty"></div>';
+  for(let day=1;day<=daysInMonth;day++){
+    const d=new Date(calYear,calMonth,day);const isToday=d.getTime()===today.getTime();
+    const dayOrds=dayMap[day]||[];const dayIncome=dayOrds.reduce((s,o)=>s+(o.total||0),0);
+    const hasOrders=dayOrds.length>0;
+    let cls='cal-day'+(hasOrders?' has-order':' no-order')+(isToday?' today-mark':'');
+    const wk=getWeekKey(d.toISOString().slice(0,10));
+    html+=`<div class="${cls}" onclick="${hasOrders?`showCalDetail('${wk}')`:''}" style="cursor:${hasOrders?'pointer':'default'}">
+      <span class="day-num">${day}</span>
+      ${hasOrders?`<span class="day-amt">$${dayIncome.toFixed(0)}</span>`:''}
+    </div>`;
+  }
+  document.getElementById('cal-grid').innerHTML=html;
+  const weekSet=new Set();
+  for(let day=1;day<=daysInMonth;day++){const d=new Date(calYear,calMonth,day);weekSet.add(getWeekKey(d.toISOString().slice(0,10)));}
+  let legHtml='<div style="margin-top:12px"><div style="font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Weekly summary</div>';
+  let hasAny=false;
+  for(const wk of weekSet){const fd=getWFD(wk);if(!fd.count)continue;hasAny=true;const bc=fd.net>=0?'#15803d':'#dc2626';legHtml+=`<div class="week-sum-bar ${fd.net>=0?'profitable':'loss'}" onclick="showCalDetail('${wk}')"><span style="font-weight:500;font-size:12px">${weekLabel(wk)}</span><div style="display:flex;gap:8px;font-size:11px"><span style="color:#15803d">+${fmt$(fd.income)}</span><span style="color:#dc2626">−${fmt$(fd.cost)}</span><span style="font-weight:600;color:${bc}">${fd.net>=0?'+':''}${fmt$(fd.net)}</span><span style="color:#aaa">${fd.count} orders</span></div></div>`;}
+  if(!hasAny)legHtml+='<div style="font-size:12px;color:#ccc;padding:.5rem 0">No orders this month</div>';
+  legHtml+='</div>';
+  document.getElementById('cal-legend').innerHTML=legHtml;
+  document.getElementById('cal-detail').classList.remove('open');
+}
+function showCalDetail(wk){
+  const fd=getWFD(wk);const bc=fd.net>=0?'#15803d':'#dc2626';const wd=fd.wd||{};
+  let html=`<div style="font-size:13px;font-weight:600;color:var(--pk);margin-bottom:8px">${weekLabel(wk)}</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px">
+    <div style="background:#f0fdf4;border-radius:8px;padding:.65rem;text-align:center"><div style="font-size:10px;color:#aaa;text-transform:uppercase">Income</div><div style="font-size:15px;font-weight:600;color:#15803d">${fmt$(fd.income)}</div></div>
+    <div style="background:#fff5f5;border-radius:8px;padding:.65rem;text-align:center"><div style="font-size:10px;color:#aaa;text-transform:uppercase">Costs</div><div style="font-size:15px;font-weight:600;color:#dc2626">${fmt$(fd.cost)}</div></div>
+    <div style="background:${fd.net>=0?'#f0fdf4':'#fff5f5'};border-radius:8px;padding:.65rem;text-align:center"><div style="font-size:10px;color:#aaa;text-transform:uppercase">Net</div><div style="font-size:15px;font-weight:600;color:${bc}">${fd.net>=0?'+':''}${fmt$(fd.net)}</div></div>
+  </div>`;
+  if(fd.orders.length){html+='<div style="font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px">Orders</div>';fd.orders.forEach(o=>{html+=`<div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid #faf0f2;gap:8px"><div><strong>${o.name}</strong>${o.insta?` <span style="color:#6b21a8;font-size:10px">📸 ${o.insta}</span>`:''}<br><span style="color:#aaa">${dateShort(o.date)} · ${SL[o.status||'pending']}</span></div><div style="text-align:right;flex-shrink:0"><span style="font-weight:500">${fmt$(o.total)}</span><br><span style="font-size:10px;color:${o.balance>0?'#b45309':'#15803d'}">${o.balance>0?'bal '+fmt$(o.balance):'paid ✓'}</span></div></div>`;});}
+  html+=`<div style="margin-top:10px;padding-top:10px;border-top:1px solid #f0dde0">
+    <div style="font-size:11px;color:#aaa;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px">🛒 Shared grocery cost</div>
+    <div style="display:flex;gap:8px;align-items:center"><span style="font-weight:600;color:var(--pk)">$</span><input type="number" placeholder="0.00" value="${wd.sharedCost||''}" min="0" step="0.01" style="flex:1;font-size:14px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--pkm);outline:none;font-family:'DM Sans',sans-serif" oninput="liveShared('${wk}',this.value)" onblur="saveShared('${wk}',this.value)">${fd.orders.length>1?`<span style="font-size:11px;color:#aaa;flex-shrink:0">÷${fd.orders.length} = ${fmt$((wd.sharedCost||0)/fd.orders.length)} each</span>`:''}</div>
+  </div>`;
+  const det=document.getElementById('cal-detail');det.innerHTML=html;det.classList.add('open');
+}
+
+async function updateSharedCost(wk,val){ensureWeek(wk);weekData[wk].sharedCost=parseFloat(val)||0;await sbSaveWeek(wk);renderFinance();}
+async function updateSharedNote(wk,val){ensureWeek(wk);weekData[wk].sharedNote=val;await sbSaveWeek(wk);}
+async function addExp(wk){ensureWeek(wk);weekData[wk].extras.push({desc:'',amt:''});await sbSaveWeek(wk);renderFinList();}
+async function delExp(wk,i){ensureWeek(wk);weekData[wk].extras.splice(i,1);await sbSaveWeek(wk);renderFinList();}
+async function updExp(wk,i,f,v){ensureWeek(wk);weekData[wk].extras[i][f]=v;await sbSaveWeek(wk);}
+
+function openStatusModal(id){statusId=id;openModal('modal-status');}
+async function setStatus(st){const o=orders.find(x=>x.id===statusId);if(!o)return;o.status=st;await sbSaveOrder(o);closeModal('modal-status');renderOrders();renderFinance();}
+
+function openDetail(id){
+  const o=orders.find(x=>x.id===id);if(!o)return;
+  document.getElementById('det-title').textContent=o.name+"'s Order";
+  const dp=document.getElementById('det-photo'),dpi=document.getElementById('det-photo-img');
+  if(o.photo){dp.style.display='block';dpi.src=o.photo;}else dp.style.display='none';
+  const rows=[['Status',SL[o.status||'pending']],['Date',dateShort(o.date)+(o.time?' · '+o.time:'')],['Type',o.type+(o.address?' — '+o.address:'')],['Size',(Array.isArray(o.size)?o.size.join(', '):o.size||'—')],['Shape & Tier',(o.shape||'—')+' · '+(o.tier||'1 tier')],['Flavor',(Array.isArray(o.flavor)?o.flavor.join(', '):o.flavor||'—')],['Filling',(Array.isArray(o.filling)?o.filling.join(', '):o.filling||'—')],['Notes',o.notes||'—'],['Allergies',o.allergy||'None'],['Instagram',o.insta||'—'],['Total',fmt$(o.total)],['Deposit',fmt$(o.deposit)+' '+(o.depReceived?'✓ received':'⏳ pending')],['Balance',fmt$(o.balance)],['Payment',o.payment||'—'],['Extra cost',fmt$(o.extraCost)]];
+  document.getElementById('det-body').innerHTML=rows.map(([l,v])=>`<div class="det-row"><span class="det-label">${l}</span><span class="det-val">${v}</span></div>`).join('');
+  document.getElementById('det-wa-btn').onclick=()=>{closeModal('modal-detail');sendWA(o);};
+  openModal('modal-detail');
+}
+
+function openEdit(id){
+  const o=orders.find(x=>x.id===id);if(!o)return;editingId=id;
+  document.getElementById('e-name').value=o.name||'';document.getElementById('e-phone').value=o.phone||'';document.getElementById('e-insta').value=o.insta||'';document.getElementById('e-date').value=o.date||'';document.getElementById('e-time').value=o.time||'';document.getElementById('e-type').value=o.type||'Pickup';document.getElementById('e-status').value=o.status||'pending';document.getElementById('e-shape').value=o.shape||'Round';document.getElementById('e-size').value=Array.isArray(o.size)?o.size.join(', '):o.size||'';document.getElementById('e-tier').value=o.tier||'1 tier';document.getElementById('e-flavor').value=Array.isArray(o.flavor)?o.flavor.join(', '):o.flavor||'';document.getElementById('e-filling').value=Array.isArray(o.filling)?o.filling.join(', '):o.filling||'';document.getElementById('e-notes').value=o.notes||'';document.getElementById('e-allergy').value=o.allergy||'';document.getElementById('e-total').value=o.total||'';document.getElementById('e-dep').value=o.deposit||'';document.getElementById('e-extra').value=o.extraCost||'';document.getElementById('e-pay').value=o.payment||'';
+  editCalc();openModal('modal-edit');
+}
+async function saveEdit(){
+  const o=orders.find(x=>x.id===editingId);if(!o)return;
+  const t=parseFloat(document.getElementById('e-total').value)||0,d=parseFloat(document.getElementById('e-dep').value)||0,x=parseFloat(document.getElementById('e-extra').value)||0;
+  Object.assign(o,{name:document.getElementById('e-name').value.trim(),phone:document.getElementById('e-phone').value.trim(),insta:document.getElementById('e-insta').value.trim(),date:document.getElementById('e-date').value,time:document.getElementById('e-time').value,type:document.getElementById('e-type').value,status:document.getElementById('e-status').value,shape:document.getElementById('e-shape').value,size:document.getElementById('e-size').value.split(',').map(s=>s.trim()).filter(Boolean),tier:document.getElementById('e-tier').value,flavor:document.getElementById('e-flavor').value.split(',').map(s=>s.trim()).filter(Boolean),filling:document.getElementById('e-filling').value.split(',').map(s=>s.trim()).filter(Boolean),notes:document.getElementById('e-notes').value.trim(),allergy:document.getElementById('e-allergy').value.trim(),total:t,deposit:d,balance:parseFloat(Math.max(0,t-d).toFixed(2)),extraCost:x,payment:document.getElementById('e-pay').value.trim()});
+  await sbSaveOrder(o);closeModal('modal-edit');renderOrders();renderFinance();toast('✓ Order updated','success');
+}
+
+function openDelete(id){deletingId=id;openModal('modal-confirm');document.getElementById('confirm-del-btn').onclick=async()=>{orders=orders.filter(o=>o.id!==deletingId);await sbDelOrder(deletingId);closeModal('modal-confirm');renderOrders();renderFinance();toast('Order deleted','warning');};}
+
+function updateBadge(){const b=document.getElementById('ib-badge');if(inbox.length>0){b.textContent=inbox.length;b.style.display='inline';}else b.style.display='none';}
+function renderInbox(){
+  const el=document.getElementById('inbox-list');
+  if(!inbox.length){el.innerHTML='<div class="empty">📥<br><br>No pending requests</div>';return;}
+  el.innerHTML=inbox.map(r=>`<div class="inbox-card">
+    ${r.photo?`<img src="${r.photo}" style="max-width:100%;max-height:120px;border-radius:8px;display:block;margin-bottom:8px">`:''}
+    <div style="font-weight:500;font-size:14px">${r.name} <span style="font-size:11px;color:#aaa;font-weight:400">· ${r.phone||'no phone'}</span>${r.insta?` <span class="insta-badge">📸 ${r.insta}</span>`:''}</div>
+    <div style="font-size:11px;color:#aaa;margin-top:2px">${r.date||'No date'}${r.time?' · '+r.time:''} · ${r.type} · ${r.shape} · ${r.tier}</div>
+    ${r.size&&r.size.length?`<div style="font-size:11px;color:#aaa">${r.size.join(', ')}</div>`:''}
+    ${r.flavor&&r.flavor.length?`<div style="font-size:11px;color:#aaa">${r.flavor.join(', ')} | ${(r.filling||[]).join(', ')}</div>`:''}
+    ${r.allergy?`<div style="font-size:11px;color:#b45309">⚠️ ${r.allergy}</div>`:''}
+    ${r.notes?`<div style="font-size:11px;color:var(--pk);font-style:italic">${r.notes}</div>`:''}
+    <div style="font-size:10px;color:#aaa;margin-top:4px">Submitted ${new Date(r.submittedAt).toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div>
+    <div style="display:flex;gap:5px;margin-top:8px">
+      <button class="abtn" style="background:var(--pk);color:#fff;border-color:var(--pk)" onclick="openAccept(${r.id})">✓ Accept & price</button>
+      <button class="abtn danger" onclick="dismissInbox(${r.id})">✕ Dismiss</button>
+    </div>
+  </div>`).join('');
+}
+function openAccept(id){acceptingId=id;['a-total','a-dep','a-extra'].forEach(i=>document.getElementById(i).value='');document.getElementById('a-bal').textContent='$0.00';openModal('modal-accept');}
+async function doAccept(){
+  const r=inbox.find(x=>x.id===acceptingId);if(!r)return;
+  const t=parseFloat(document.getElementById('a-total').value)||0,d=parseFloat(document.getElementById('a-dep').value)||0,extra=parseFloat(document.getElementById('a-extra').value)||0;
+  const order={...r,status:'pending',total:t,deposit:d,balance:parseFloat(Math.max(0,t-d).toFixed(2)),extraCost:extra,payment:'',depReceived:false,savedAt:new Date().toISOString()};
+  orders.unshift(order);inbox=inbox.filter(x=>x.id!==acceptingId);
+  await sbSaveOrder(order);await sbDelInbox(acceptingId);
+  updateBadge();closeModal('modal-accept');renderInbox();renderOrders();renderFinance();toast('✓ Order accepted!','success');
+}
+async function dismissInbox(id){inbox=inbox.filter(x=>x.id!==id);await sbDelInbox(id);updateBadge();renderInbox();}
+
+function clearOwnerForm(){
+  ['o-name','o-phone','o-time','o-date','o-notes','o-allergy','o-addr','o-total','o-dep','o-extra','o-depdate','o-insta'].forEach(i=>document.getElementById(i).value='');
+  document.querySelectorAll('#o-sg input,#o-flg input,#o-fig input').forEach(c=>c.checked=false);
+  document.querySelectorAll('#o-pg .pb').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('#o-sbg .sb').forEach(b=>b.classList.remove('on'));document.querySelector('#o-sbg .sb').classList.add('on');oShape='Round';document.getElementById('o-slbl').textContent='Round';
+  document.querySelectorAll('#o-tg .tb').forEach(b=>b.classList.remove('on'));document.querySelector('#o-tg .tb').classList.add('on');oTier='1 tier';
+  document.getElementById('o-bal').textContent='$0.00';document.getElementById('o-status').value='pending';
+  oDep=true;document.getElementById('o-recv').style.display='';document.getElementById('o-pend').style.display='none';
+  document.querySelector('input[name=ot][value=Pickup]').checked=true;document.getElementById('o-del').classList.remove('show');document.getElementById('o-rp-pu').classList.add('on');document.getElementById('o-rp-de').classList.remove('on');
+  document.getElementById('o-photo-ph').innerHTML='📤<br><span>Click to upload</span>';oPhotoData=null;
+}
+
+
+// ── NEW FEATURES ──────────────────────────────────────
+
+// WA TEMPLATES
+const DEFAULT_CONF=`Hi {name}! 🎂 Your Sweetscape order has been confirmed!
+
+Here are your details:
+• Cake: {size} · {shape} · {tier}
+• Flavor: {flavor}
+• Filling: {filling}
+• Date: {date} · {time}
+• Type: {type}
+
+💰 Total: ${total}
+💵 Deposit: ${deposit} ✓
+📍 Balance due at pickup: ${balance}
+
+We'll message you when your cake is ready!
+Thank you for choosing Sweetscape 🩷`;
+
+const DEFAULT_READY=`Hi {name}! 🎂🎉 Your cake is READY for pickup!
+
+Here's what to know:
+• Cake: {size} · {shape} · {flavor}
+• Pickup: {date} · {time}
+• Balance due: ${balance} ({payment})
+
+📍 Pickup location:
+{address}
+
+Please bring your balance at pickup.
+Can't wait for you to see it! 🩷
+— Sweetscape`;
+
+function getTmpl(type){return localStorage.getItem('sc_wa_'+type)||(type==='confirmed'?DEFAULT_CONF:DEFAULT_READY);}
+
+function buildMsg(tmpl,o,addr){
+  return tmpl
+    .replace(/{name}/g,o.name||'')
+    .replace(/{size}/g,(Array.isArray(o.size)?o.size.join(', '):o.size)||'—')
+    .replace(/{shape}/g,o.shape||'—')
+    .replace(/{tier}/g,o.tier||'—')
+    .replace(/{flavor}/g,(Array.isArray(o.flavor)?o.flavor.join(', '):o.flavor)||'—')
+    .replace(/{filling}/g,(Array.isArray(o.filling)?o.filling.join(', '):o.filling)||'—')
+    .replace(/{date}/g,o.date||'TBD')
+    .replace(/{time}/g,o.time||'TBD')
+    .replace(/{type}/g,o.type||'Pickup')
+    .replace(/{total}/g,(o.total||0).toFixed(2))
+    .replace(/{deposit}/g,(o.deposit||0).toFixed(2))
+    .replace(/{balance}/g,(o.balance||0).toFixed(2))
+    .replace(/{payment}/g,o.payment||'—')
+    .replace(/{address}/g,addr||localStorage.getItem('sc_addr')||'');
+}
+
+// TICKET
+let _tkId=null,_notifId=null;
+function openTicket(id){
+  const o=orders.find(x=>x.id===id);if(!o)return;_tkId=id;
+  const brand=localStorage.getItem('sc_bizname')||'Sweetscape';
+  document.getElementById('tk-ref').textContent='ORDER #SC-'+String(o.id).slice(-6);
+  document.getElementById('tk-brand').textContent=brand;
+  const ph=document.getElementById('tk-photo'),phi=document.getElementById('tk-photo-img');
+  if(o.photo){ph.style.display='block';phi.src=o.photo;}else ph.style.display='none';
+  // Highlight active status pill
+  document.querySelectorAll('#tk-pills span').forEach(s=>{s.style.background=s.textContent.includes(SL[o.status||'pending'].slice(0,5))?'rgba(255,255,255,.35)':'rgba(255,255,255,.1)';});
+  // Client
+  const cr=[['Name',o.name+(o.phone?' · '+o.phone:'')],['Instagram',o.insta||'—'],['Date',dateShort(o.date)+(o.time?' · '+o.time:'')],['Type',o.type+(o.address?' — '+o.address:'')]];
+  document.getElementById('tk-client').innerHTML=cr.map(([l,v])=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;gap:8px"><span style="color:#aaa;flex-shrink:0">${l}</span><span style="font-weight:500;text-align:right">${v}</span></div>`).join('');
+  // Specs
+  const sr=[['Size',(Array.isArray(o.size)?o.size.join(', '):o.size)||'—'],['Tiers',o.tier||'1 tier'],['Shape',o.shape||'Round']];
+  document.getElementById('tk-specs').innerHTML=sr.map(([l,v])=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;gap:8px"><span style="color:#aaa">${l}</span><span style="font-weight:500">${v}</span></div>`).join('');
+  // Flavor & Filling
+  document.getElementById('tk-flavor').textContent=(Array.isArray(o.flavor)?o.flavor.join(' + '):o.flavor)||'—';
+  document.getElementById('tk-filling').textContent=(Array.isArray(o.filling)?o.filling.join(' + '):o.filling)||'—';
+  // Notes
+  let nh='';
+  if(o.notes)nh+=`<div style="font-size:13px;font-style:italic;background:#fdf5f6;border-radius:8px;padding:.6rem .85rem;line-height:1.5">"${o.notes}"</div>`;
+  if(o.allergy)nh+=`<div style="font-size:12px;color:#b45309;background:#fffbeb;border-radius:8px;padding:.5rem .85rem;border:1px solid #fcd34d;margin-top:6px;font-weight:500">⚠️ Allergies: ${o.allergy}</div>`;
+  if(!nh)nh='<div style="font-size:12px;color:#aaa">No notes or allergies</div>';
+  document.getElementById('tk-notes').innerHTML=nh;
+  // Payment
+  const pr=[['Total',fmt$(o.total)],['Deposit',fmt$(o.deposit)+' '+(o.depReceived?'<span style="color:#15803d">✓ received</span>':'<span style="color:#b45309">⏳ pending</span>')],['Method',o.payment||'—'],['Extra cost',fmt$(o.extraCost)]];
+  let ph2=pr.map(([l,v])=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;gap:8px"><span style="color:#aaa">${l}</span><span style="font-weight:500;text-align:right">${v}</span></div>`).join('');
+  ph2+=`<div style="background:var(--pkl);border-radius:8px;padding:.65rem 1rem;display:flex;justify-content:space-between;align-items:center;margin-top:6px;border:1px solid var(--pkm)"><span style="font-weight:500">Balance due</span><span style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--pk)">${fmt$(o.balance)}</span></div>`;
+  document.getElementById('tk-pay').innerHTML=ph2;
+  // Actions
+  buildTkActions(o);
+  openModal('modal-ticket');
+}
+
+function buildTkActions(o){
+  const st=o.status||'pending';
+  let acts=`<button style="font-size:11px;padding:5px 12px;border-radius:99px;border:1px solid #25d366;background:#25d366;cursor:pointer;color:#fff;display:flex;align-items:center;gap:4px;font-family:'DM Sans',sans-serif;white-space:nowrap" onclick="openConfirmedModal(${o.id})">💬 Confirmed</button>`;
+  if(st==='ready')acts+=`<button style="font-size:11px;padding:5px 12px;border-radius:99px;border:1px solid #15803d;background:#15803d;cursor:pointer;color:#fff;display:flex;align-items:center;gap:4px;font-family:'DM Sans',sans-serif;white-space:nowrap" onclick="openReadyModal(${o.id})">✅ Ready pickup</button>`;
+  if(o.insta)acts+=`<button style="font-size:11px;padding:5px 12px;border-radius:99px;border:1px solid #a855f7;background:#a855f7;cursor:pointer;color:#fff;display:flex;align-items:center;gap:4px;font-family:'DM Sans',sans-serif;white-space:nowrap" onclick="openIGDM('${o.insta}',${o.id})">📸 IG DM</button>`;
+  acts+=`<button style="font-size:11px;padding:5px 12px;border-radius:99px;border:1px solid #e8d5d8;background:#faf5f6;cursor:pointer;color:#888;display:flex;align-items:center;gap:4px;font-family:'DM Sans',sans-serif;white-space:nowrap" onclick="closeModal('modal-ticket');openEdit(${o.id})">✏️ Edit</button>`;
+  acts+=`<button style="font-size:11px;padding:5px 12px;border-radius:99px;border:1px solid #e8d5d8;background:#faf5f6;cursor:pointer;color:#888;display:flex;align-items:center;gap:4px;font-family:'DM Sans',sans-serif;white-space:nowrap" onclick="window.print()">🖨️ Print</button>`;
+  document.getElementById('tk-actions').innerHTML=acts;
+}
+
+async function tkSt(st){
+  const o=orders.find(x=>x.id===_tkId);if(!o)return;
+  o.status=st;await sbSaveOrder(o);
+  document.querySelectorAll('#tk-pills span').forEach(s=>{s.style.background=s.textContent.includes(SL[st].slice(0,5))?'rgba(255,255,255,.35)':'rgba(255,255,255,.1)';});
+  buildTkActions(o);renderOrders();renderFinance();
+  toast('Status updated','success');
+}
+
+// CONFIRMED
+function openConfirmedModal(id){
+  _notifId=id;const o=orders.find(x=>x.id===id);if(!o)return;
+  document.getElementById('confirmed-preview').textContent=buildMsg(getTmpl('confirmed'),o,'');
+  openModal('modal-confirmed');
+}
+function doConfirmedWA(){
+  const o=orders.find(x=>x.id===_notifId);if(!o)return;
+  const msg=buildMsg(getTmpl('confirmed'),o,'');
+  const ph=o.phone?o.phone.replace(/\\D/g,''):'';
+  window.open(ph?`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
+  closeModal('modal-confirmed');
+}
+function doConfirmedIG(){
+  const o=orders.find(x=>x.id===_notifId);if(!o)return;
+  const msg=buildMsg(getTmpl('confirmed'),o,'');
+  navigator.clipboard.writeText(msg).catch(()=>{});
+  const ig=(o.insta||'').replace('@','');
+  window.open(ig?`https://ig.me/m/${ig}`:'https://www.instagram.com/direct/inbox/','_blank');
+  toast('Message copied! Paste in Instagram DM 🩷','success');
+  closeModal('modal-confirmed');
+}
+
+// READY
+function openReadyModal(id){
+  _notifId=id;const o=orders.find(x=>x.id===id);if(!o)return;
+  const defAddr=localStorage.getItem('sc_addr')||'';
+  document.getElementById('ready-addr').value=defAddr;
+  document.getElementById('ready-preview').textContent=buildMsg(getTmpl('ready'),o,defAddr);
+  document.getElementById('ready-addr').oninput=function(){
+    const o2=orders.find(x=>x.id===_notifId);if(o2)document.getElementById('ready-preview').textContent=buildMsg(getTmpl('ready'),o2,this.value);
+  };
+  openModal('modal-ready');
+}
+function doReadyWA(){
+  const o=orders.find(x=>x.id===_notifId);if(!o)return;
+  const addr=document.getElementById('ready-addr').value.trim();
+  const msg=buildMsg(getTmpl('ready'),o,addr);
+  const ph=o.phone?o.phone.replace(/\\D/g,''):'';
+  window.open(ph?`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
+  closeModal('modal-ready');
+}
+function doReadyIG(){
+  const o=orders.find(x=>x.id===_notifId);if(!o)return;
+  const addr=document.getElementById('ready-addr').value.trim();
+  const msg=buildMsg(getTmpl('ready'),o,addr);
+  navigator.clipboard.writeText(msg).catch(()=>{});
+  const ig=(o.insta||'').replace('@','');
+  window.open(ig?`https://ig.me/m/${ig}`:'https://www.instagram.com/direct/inbox/','_blank');
+  toast('Message copied! Paste in Instagram DM 🩷','success');
+  closeModal('modal-ready');
+}
+function openIGDM(handle,id){
+  const o=orders.find(x=>x.id===id);
+  if(o){const m=buildMsg(getTmpl('confirmed'),o,'');navigator.clipboard.writeText(m).catch(()=>{});toast('Message copied! Paste in Instagram DM','success');}
+  const ig=(handle||'').replace('@','');
+  window.open(ig?`https://ig.me/m/${ig}`:'https://www.instagram.com/direct/inbox/','_blank');
+}
+
+// FINANCE FIXES - Update numbers without re-rendering inputs
+function updateWeekNumbers(wk){
+  const wkId=wk.replace(/_/g,'-');
+  ensureWeek(wk);const wd=weekData[wk];
+  const wOrds=orders.filter(o=>getWeekKey(o.date)===wk);
+  const wI=wOrds.reduce((s,o)=>s+(o.total||0),0);
+  const wS=wd.sharedCost||0,wE=wOrds.reduce((s,o)=>s+(o.extraCost||0),0);
+  const wO=(wd.extras||[]).reduce((s,e)=>s+(parseFloat(e.amt)||0),0);
+  const wC=wS+wE+wO,wN=wI-wC,wM=wI>0?(wN/wI)*100:0;
+  const bc=wM>=50?'#15803d':wM>=25?'#b45309':'#dc2626';
+  const s=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  const sc=(id,v)=>{const el=document.getElementById(id);if(el)el.style.color=v;};
+  const hdr=document.getElementById('fwhdr-'+wkId);
+  if(hdr)hdr.innerHTML=`<span style="color:#15803d">+${fmt$(wI)}</span><span style="color:#dc2626">−${fmt$(wC)}</span><span style="font-weight:600;color:${wN>=0?'#15803d':'#dc2626'}">=${fmt$(wN)}</span><span style="color:#aaa">▾</span>`;
+  s('wI-'+wkId,fmt$(wI));sc('wI-'+wkId,'#15803d');
+  s('wC-'+wkId,fmt$(wC));sc('wC-'+wkId,'#dc2626');
+  s('wN-'+wkId,(wN>=0?'+':'')+fmt$(wN));sc('wN-'+wkId,wN>=0?'#15803d':'#dc2626');
+  s('wM-'+wkId,wM.toFixed(1)+'%');sc('wM-'+wkId,bc);
+  const pb=document.getElementById('pb-'+wkId);if(pb){pb.style.width=Math.min(100,Math.max(0,wM)).toFixed(1)+'%';pb.style.background=bc;}
+  const pbl=document.getElementById('pbl-'+wkId);if(pbl)pbl.textContent=wM>=50?'Great 💪':wM>=25?'Decent':'Low — review costs';
+  s('cb-sh-'+wkId,fmt$(wS));s('cb-ex-'+wkId,fmt$(wE));s('cb-ot-'+wkId,fmt$(wO));s('cb-tot-'+wkId,fmt$(wC));
+  const split=document.getElementById('split-'+wkId);
+  if(split)split.textContent=wOrds.length>1?fmt$(wS/wOrds.length)+' each':'';
+  // Update global totals
+  const aI=orders.reduce((s2,o)=>s2+(o.total||0),0);
+  const aS=Object.values(weekData).reduce((s2,w)=>s2+(w.sharedCost||0),0);
+  const aE=orders.reduce((s2,o)=>s2+(o.extraCost||0),0);
+  const aO=Object.values(weekData).reduce((s2,w)=>s2+(w.extras||[]).reduce((a,e)=>a+(parseFloat(e.amt)||0),0),0);
+  const net=aI-aS-aE-aO;const margin=aI>0?(net/aI)*100:0;
+  document.getElementById('fin-totals').innerHTML=`
+    <div class="fin-met"><div class="fin-ml">Revenue</div><div class="fin-mv" style="color:#15803d">${fmt$(aI)}</div></div>
+    <div class="fin-met"><div class="fin-ml">Shared costs</div><div class="fin-mv" style="color:#dc2626">${fmt$(aS)}</div></div>
+    <div class="fin-met"><div class="fin-ml">Order extras</div><div class="fin-mv" style="color:#dc2626">${fmt$(aE)}</div></div>
+    <div class="fin-met"><div class="fin-ml">Other exp</div><div class="fin-mv" style="color:#dc2626">${fmt$(aO)}</div></div>
+    <div class="fin-met"><div class="fin-ml">Net profit</div><div class="fin-mv" style="color:${net>=0?'#15803d':'#dc2626'}">${fmt$(net)}</div></div>
+    <div class="fin-met"><div class="fin-ml">Avg margin</div><div class="fin-mv">${margin.toFixed(1)}%</div></div>`;
+}
+
+// KEY FIX: live update without re-render
+function liveShared(wk,val){ensureWeek(wk);weekData[wk].sharedCost=parseFloat(val)||0;updateWeekNumbers(wk);}
+async function saveShared(wk,val){ensureWeek(wk);weekData[wk].sharedCost=parseFloat(val)||0;await sbSaveWeek(wk);}
+function liveExp(wk,i,f,v){ensureWeek(wk);if(weekData[wk].extras[i]){weekData[wk].extras[i][f]=v;updateWeekNumbers(wk);}}
+async function saveExp(wk,i,f,v){ensureWeek(wk);if(weekData[wk].extras[i]){weekData[wk].extras[i][f]=v;await sbSaveWeek(wk);}}
+function renderExpList(wk){
+  const wkId=wk.replace(/_/g,'-');const el=document.getElementById('expl-'+wkId);if(!el)return;
+  ensureWeek(wk);
+  el.innerHTML=(weekData[wk].extras||[]).map((e,i)=>`<div class="exp-row"><input type="text" placeholder="Description" value="${(e.desc||'').replace(/"/g,'&quot;')}" oninput="liveExp('${wk}',${i},'desc',this.value)" onblur="saveExp('${wk}',${i},'desc',this.value)"><input type="number" class="amt" placeholder="0.00" value="${e.amt||''}" step="0.01" oninput="liveExp('${wk}',${i},'amt',this.value)" onblur="saveExp('${wk}',${i},'amt',this.value)"><button class="exp-del" onclick="delExpNew('${wk}',${i})">✕</button></div>`).join('');
+}
+async function addExpNew(wk){ensureWeek(wk);weekData[wk].extras.push({desc:'',amt:''});await sbSaveWeek(wk);renderExpList(wk);}
+async function delExpNew(wk,i){ensureWeek(wk);weekData[wk].extras.splice(i,1);await sbSaveWeek(wk);renderExpList(wk);updateWeekNumbers(wk);}
+
+// SETTINGS TEMPLATES
+function loadTmpls(){
+  const VARS=['name','size','shape','tier','flavor','filling','date','time','type','total','deposit','balance','payment','address'];
+  ['confirmed','ready'].forEach(type=>{
+    const ta=document.getElementById('s-wa-'+type);
+    if(ta){
+      ta.value=getTmpl(type);
+      const vr=document.getElementById('vars-'+type);
+      if(vr)vr.innerHTML=VARS.map(v=>`<span class="var-pill" onclick="insertVar('s-wa-${type}','{${v}}')">${v}</span>`).join('');
+    }
+  });
+}
+function insertVar(tid,v){const ta=document.getElementById(tid);if(!ta)return;const p=ta.selectionStart||ta.value.length;ta.value=ta.value.slice(0,p)+v+ta.value.slice(p);ta.focus();}
+function saveTmpl(type){const ta=document.getElementById('s-wa-'+type);if(ta){localStorage.setItem('sc_wa_'+type,ta.value.trim());toast('Template saved!','success');}}
+function saveBizAll(){
+  const bn=document.getElementById('s-bname');const ad=document.getElementById('s-addr');
+  if(bn){const v=bn.value.trim()||'Sweetscape';localStorage.setItem('sc_bizname',v);['brand-name','nav-brand','receipt-brand'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=v;});}
+  if(ad)localStorage.setItem('sc_addr',ad.value.trim());
+  toast('Saved!','success');
+}
+
+// OVERRIDE doAccept to show confirmed modal after accepting
+const _origDoAccept = doAccept;
+window.doAccept = async function(){
+  const r=inbox.find(x=>x.id===acceptingId);if(!r)return;
+  const t=parseFloat(document.getElementById('a-total').value)||0,d=parseFloat(document.getElementById('a-dep').value)||0,extra=parseFloat(document.getElementById('a-extra').value)||0;
+  const order={...r,status:'pending',total:t,deposit:d,balance:parseFloat(Math.max(0,t-d).toFixed(2)),extraCost:extra,payment:'',depReceived:false,savedAt:new Date().toISOString()};
+  orders.unshift(order);inbox=inbox.filter(x=>x.id!==acceptingId);
+  await sbSaveOrder(order);await sbDelInbox(acceptingId);
+  updateBadge();closeModal('modal-accept');renderInbox();renderOrders();renderFinance();
+  toast('✓ Order accepted!','success');
+  // Open confirmed modal
+  openConfirmedModal(order.id);
+};
+'''
+
+# 3. New CSS to add
+NEW_CSS = '''
+.mf-btn.wa{background:#25d366;color:#fff;border-color:#25d366;font-weight:500}
+.mf-btn.ig{background:#a855f7;color:#fff;border-color:#a855f7;font-weight:500}
+.mf-btn.gr{background:#15803d;color:#fff;border-color:#15803d;font-weight:500}
+.wa-tmpl{width:100%;font-size:12px;padding:8px 10px;border-radius:8px;border:1px solid #e8d5d8;background:#fff;color:#1a1a1a;outline:none;resize:vertical;min-height:100px;font-family:monospace;line-height:1.6}
+.wa-tmpl:focus{border-color:var(--pk)}
+.vars-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;margin-bottom:10px}
+.var-pill{font-size:10px;padding:2px 8px;border-radius:99px;background:var(--pkl);border:1px solid var(--pkm);color:var(--pk);cursor:pointer;font-family:monospace}
+.var-pill:hover{background:var(--pk);color:#fff}
+.settings-title{font-size:14px;font-weight:500;margin-bottom:.75rem;padding-bottom:5px;border-bottom:1px solid #f0dde0;font-family:'Playfair Display',serif;color:var(--pk)}
+'''
+
+# 4. New settings panel HTML  
+NEW_SETTINGS = '''  <div id="tab-settings" class="panel">
+    <div class="card">
+      <div class="settings-title">🏪 Business</div>
+      <div class="f"><label>Business name</label><input id="s-bname" placeholder="Sweetscape"></div>
+      <div class="f"><label>Default pickup address</label><input id="s-addr" placeholder="123 Main St, Charlotte NC"></div>
+      <button class="btn-pk" style="max-width:180px" onclick="saveBizAll()">✓ Save</button>
+    </div>
+    <div class="card">
+      <div class="settings-title">💬 WhatsApp — Order Confirmed template</div>
+      <div style="font-size:11px;color:#aaa;margin-bottom:8px">Se envía cuando aceptas un pedido. Click en las variables para insertarlas.</div>
+      <textarea class="wa-tmpl" id="s-wa-confirmed"></textarea>
+      <div class="vars-row" id="vars-confirmed"></div>
+      <button class="btn-pk" style="max-width:180px;margin-top:4px" onclick="saveTmpl('confirmed')">✓ Save template</button>
+    </div>
+    <div class="card">
+      <div class="settings-title">✅ WhatsApp — Order Ready template</div>
+      <div style="font-size:11px;color:#aaa;margin-bottom:8px">Se envía cuando el pastel está listo. Usa {address} para la dirección de pickup.</div>
+      <textarea class="wa-tmpl" id="s-wa-ready"></textarea>
+      <div class="vars-row" id="vars-ready"></div>
+      <button class="btn-pk" style="max-width:180px;margin-top:4px" onclick="saveTmpl('ready')">✓ Save template</button>
+    </div>
+    <div class="card">
+      <div class="settings-title">🔒 Change password</div>
+      <div class="f"><label>Current password</label><input type="password" id="s-pw-cur" placeholder="Current"></div>
+      <div class="f"><label>New password</label><input type="password" id="s-pw-new" placeholder="New"></div>
+      <div class="f"><label>Confirm</label><input type="password" id="s-pw-conf" placeholder="Confirm"></div>
+      <div style="font-size:12px;color:#dc2626;min-height:16px;margin-bottom:8px" id="s-pw-err"></div>
+      <button class="btn-pk" style="max-width:200px" onclick="changePw()">🔒 Update</button>
+    </div>
+    <div class="card">
+      <div class="settings-title">🖨️ Print</div>
+      <button class="btn-sec" style="max-width:180px;margin-top:0" onclick="window.print()">Print summary</button>
+    </div>
+  </div>'''
+
+# 5. New order card HTML to replace "View" button with "View ticket"
+# Apply all patches
+
+# Inject new CSS before </style>
+content = content.replace('</style>', NEW_CSS + '\n</style>', 1)
+
+# Inject ticket modals + notification modals before the existing modals section
+content = content.replace('<div class="modal-bg" id="modal-edit">', TICKET_MODAL + '\n<div class="modal-bg" id="modal-edit">', 1)
+
+# Replace settings panel with enhanced version
+old_settings_start = '  <div id="tab-settings" class="panel">'
+old_settings_end = '  </div>\n</div></div>'
+# Find and replace settings panel
+si = content.find(old_settings_start)
+if si >= 0:
+    # Find end of settings panel
+    depth = 0
+    pos = si
+    for i, c in enumerate(content[si:]):
+        if c == '<' and content[si+i:si+i+4] == '<div':
+            depth += 1
+        elif c == '<' and content[si+i:si+i+6] == '</div>':
+            depth -= 1
+            if depth == 0:
+                end_pos = si + i + 6
+                break
+    content = content[:si] + NEW_SETTINGS + content[end_pos:]
+    print("Settings panel replaced")
+else:
+    print("WARNING: Could not find settings panel")
+
+# Replace "👁 View" with "🎂 View ticket" in order cards
+content = content.replace("""<button class="abtn" onclick="openDetail(${o.id})">👁 View</button>""",
+                          """<button class="abtn" onclick="openTicket(${o.id})">🎂 View ticket</button>""")
+
+# Also fix the finance section: replace updateSharedCost with liveShared/saveShared
+# Replace: oninput="updateSharedCost('${wk}',this.value)"
+# With:    oninput="liveShared('${wk}',this.value)" onblur="saveShared('${wk}',this.value)"
+content = content.replace(
+    "oninput=\"updateSharedCost('${wk}',this.value)\"",
+    "oninput=\"liveShared('${wk}',this.value)\" onblur=\"saveShared('${wk}',this.value)\""
+)
+
+# Replace addExp/delExp calls in HTML with addExpNew/delExpNew
+content = content.replace("onclick=\"addExp('${wk}')\"", "onclick=\"addExpNew('${wk}')\"")
+content = content.replace("onclick=\"delExp('${wk}',${i})\"", "onclick=\"delExpNew('${wk}',${i})\"")
+
+# Replace expense oninput/onblur with the fixed versions
+content = content.replace(
+    'oninput="updExp(\'${wk}\',${i},\'desc\',this.value)"',
+    "oninput=\"liveExp('${wk}',${i},'desc',this.value)\" onblur=\"saveExp('${wk}',${i},'desc',this.value)\""
+)
+content = content.replace(
+    'oninput="updExp(\'${wk}\',${i},\'amt\',this.value)"',
+    "oninput=\"liveExp('${wk}',${i},'amt',this.value)\" onblur=\"saveExp('${wk}',${i},'amt',this.value)\""
+)
+
+# Add IDs to finance week elements for updateWeekNumbers
+# We need to add IDs to the week header summary span
+content = content.replace(
+    '<div style="display:flex;gap:8px;font-size:12px;flex-wrap:wrap">',
+    '<div style="display:flex;gap:8px;font-size:12px;flex-wrap:wrap" id="fwhdr-${wkId}">',
+    1  # Only first occurrence (in finance list)
+)
+
+# Add IDs to ps-val elements
+content = content.replace(
+    '<div class="ps-val" style="color:#15803d">${fmt$(wI)}</div>',
+    '<div class="ps-val" id="wI-${wkId}" style="color:#15803d">${fmt$(wI)}</div>'
+)
+content = content.replace(
+    '<div class="ps-val" style="color:#dc2626">${fmt$(wC)}</div>',
+    '<div class="ps-val" id="wC-${wkId}" style="color:#dc2626">${fmt$(wC)}</div>'
+)
+content = content.replace(
+    '${wNet>=0?\'+\':\'\'}${fmt$(wNet)}</div></div>',
+    '${wNet>=0?\'+\':\'\'}${fmt$(wNet)}</div></div>'  # no change needed, we'll use updateWeekNumbers
+)
+
+# Add per-order note ID
+content = content.replace(
+    'Split per order: <span>${fmt$(wShared/wOrds.length)} each</span>',
+    'Split per order: <span id="split-${wkId}">${fmt$(wShared/wOrds.length)} each</span>'
+)
+
+# Inject NEW_JS before closing </script>
+content = content.replace('// ── INIT ─', NEW_JS + '\n// ── INIT ─')
+
+# Fix checkPw to also load templates and default address
+content = content.replace(
+    'document.getElementById(\'s-bname\').value=BIZ_NAME;',
+    'document.getElementById(\'s-bname\').value=BIZ_NAME;document.getElementById(\'s-addr\').value=localStorage.getItem(\'sc_addr\')||\'\';loadTmpls();'
+)
+
+# Also add Ready button to order cards
+content = content.replace(
+    '''<button class="abtn" onclick='sendWA(orders.find(x=>x.id===${o.id}))'>💬 WhatsApp</button>''',
+    '''<button class="abtn" onclick="openConfirmedModal(${o.id})">💬 Confirmed</button>${st==='ready'?`<button class="abtn" style="background:#f0fdf4;color:#15803d;border-color:#86efac" onclick="openReadyModal(${o.id})">✅ Ready</button>`:''}'''
+)
+
+with open('/mnt/user-data/outputs/sweetscape_v3.html', 'w', encoding='utf-8') as f:
+    f.write(content)
+
+c = open('/mnt/user-data/outputs/sweetscape_v3.html', encoding='utf-8').read()
+print(f"Final file: {len(c)} chars, {c.count(chr(10))} lines")
+print(f"Closes: {c.strip().endswith('</html>')}")
+checks = ['openTicket','buildMsg','getTmpl','openConfirmedModal','doConfirmedWA','doConfirmedIG','openReadyModal','doReadyWA','doReadyIG','openIGDM','liveShared','saveShared','liveExp','saveExp','renderExpList','addExpNew','delExpNew','updateWeekNumbers','loadTmpls','insertVar','saveTmpl','saveBizAll','modal-ticket','modal-confirmed','modal-ready','s-wa-confirmed','s-wa-ready']
+for fn in checks:
+    print(f"  {'✓' if fn in c else '✗ MISSING'} {fn}")
+
+
+applyBizName();
+</script>
+</body>
+</html>
